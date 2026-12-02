@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import clsx from 'clsx';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
 import HistoryImg from './../assets/images/team/history.jpg';
@@ -257,7 +258,7 @@ export default function About() {
       {/* ═══════════════ TEAM PHOTO ═══════════════ */}
       <section className="relative overflow-hidden">
         <Reveal>
-          <div className="relative w-full h-[65vh] group overflow-hidden">
+          <Link to="/team" className="block relative w-full h-[65vh] group overflow-hidden cursor-pointer">
             <img
               src={TeamPhoto2026}
               alt="2025 Team Photo"
@@ -270,7 +271,7 @@ export default function About() {
                 <p className="font-lato text-sm text-white/50 mt-1 tracking-widest uppercase">University of British Columbia</p>
               </MarginWrapper>
             </div>
-          </div>
+          </Link>
         </Reveal>
       </section>
     </div>
