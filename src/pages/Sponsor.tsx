@@ -1,47 +1,105 @@
 import { useEffect } from 'react';
+import clsx from 'clsx';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
+import { SPONSOR_LOGOS } from './../data/sponsors';
 import HeroSponsorBg from './../assets/images/projects/25 Adv Plane in Flight.jpg';
 import SponsorPhoto1 from './../assets/images/sponsors/sponsorphoto1.JPG';
 import SponsorPhoto2 from './../assets/images/sponsors/sponsorphoto2.jpg';
-import SponsorMECH from './../assets/images/sponsors/68c837abdd537cbd43f4bec1_MECH.png';
-import SponsorSolidWorks from './../assets/images/sponsors/68c838e3e475174226102175_SolidWorks.png';
-import SponsorUBCAPSC from './../assets/images/sponsors/68c839a67597540c9c8f1c6b_UBC_APSC.png';
-import SponsorDometic from './../assets/images/sponsors/68c83a2746eb3d04965ccf38_Dometic_-_logo.png';
-import SponsorAPC from './../assets/images/sponsors/68c83cabb083bfab4981019a_APC-.png';
-import SponsorPMHansen from './../assets/images/sponsors/68c8b215f5f00da141413c53_PMHansen.jpg';
-import SponsorMagicBox from './../assets/images/sponsors/68c8b2727d0f64f27957b690_magicBox-p-2000.png';
-import SponsorTycorp from './../assets/images/sponsors/68c8b316b083bfab49a2d156_e0dcd8ac2559846d97f96a4eeddd3ef1_tycorp.png';
-import SponsorDragonPlate from './../assets/images/sponsors/68c8b36ac567e172d160c585_20e8cfa6b92f38c0fe8a4de9e896ccb2_dragonplate-vertical-light-modified.png';
-import SponsorTMotor from './../assets/images/sponsors/68c8b4a2834d882b753fc9c5_807edda0b95c0f78da74dcdb1dec3d77_tmotor.png';
-import SponsorSAEBC from './../assets/images/sponsors/68c8b52c25a5c7faca8662fb_SAEBC.png';
-import SponsorIGEN from './../assets/images/sponsors/68c8b5b8f6b5b4c943ebc538_IGEN.png';
-import SponsorRenegade from './../assets/images/sponsors/68c8b68fd1bfb5aed9c0751e_Renegade.png';
-import SponsorAnsys from './../assets/images/sponsors/ansys.png';
-
-const SPONSOR_LOGOS = [
-  { src: SponsorMECH, alt: "MECH" },
-  { src: SponsorSolidWorks, alt: "SolidWorks" },
-  { src: SponsorUBCAPSC, alt: "UBC APSC" },
-  { src: SponsorDometic, alt: "Dometic" },
-  { src: SponsorAPC, alt: "APC" },
-  { src: SponsorPMHansen, alt: "PM Hansen" },
-  { src: SponsorMagicBox, alt: "MagicBox" },
-  { src: SponsorTycorp, alt: "Tycorp" },
-  { src: SponsorDragonPlate, alt: "DragonPlate" },
-  { src: SponsorTMotor, alt: "T-Motor" },
-  { src: SponsorSAEBC, alt: "SAE BC" },
-  { src: SponsorIGEN, alt: "IGEN" },
-  { src: SponsorRenegade, alt: "Renegade" },
-  { src: SponsorAnsys, alt: "Ansys" },
-];
 
 const HERO_HIGHLIGHTS = [
   { value: '30+', label: 'Years Active' },
-  { value: '20+', label: 'Top Placements' },
-  { value: '40+', label: 'Global Teams' },
-  { value: '14', label: 'Subteams' },
+  { value: '23', label: 'Top-5 Finishes' },
+  { value: '75+', label: 'Team Members' },
+  { value: '14', label: 'Disciplines' },
 ];
+
+type TierKey = 'bronze' | 'silver' | 'gold' | 'platinum' | 'title';
+
+interface SponsorTier {
+  key: TierKey;
+  name: string;
+  amount: string;
+  badgeClass: string;
+  borderClass: string;
+  featured?: boolean;
+}
+
+const SPONSOR_TIERS: SponsorTier[] = [
+  {
+    key: 'bronze',
+    name: 'Bronze',
+    amount: '$250',
+    badgeClass: 'text-amber-200 bg-amber-800/35 border-amber-600/40',
+    borderClass: 'border-white/10',
+  },
+  {
+    key: 'silver',
+    name: 'Silver',
+    amount: '$1,000',
+    badgeClass: 'text-slate-100 bg-slate-400/20 border-slate-300/40',
+    borderClass: 'border-white/10',
+  },
+  {
+    key: 'gold',
+    name: 'Gold',
+    amount: '$2,000',
+    badgeClass: 'text-amber-200 bg-amber-400/20 border-amber-400/45',
+    borderClass: 'border-amber-400/25',
+  },
+  {
+    key: 'platinum',
+    name: 'Platinum',
+    amount: '$5,000',
+    badgeClass: 'text-sky-100 bg-sky-300/20 border-sky-200/40',
+    borderClass: 'border-sky-200/25',
+  },
+  {
+    key: 'title',
+    name: 'Title',
+    amount: '$10,000+',
+    badgeClass: 'text-aero-navy bg-aero-yellow border-aero-yellow',
+    borderClass: 'border-white/35 shadow-[0_0_35px_rgba(0,53,101,0.45)]',
+    featured: true,
+  },
+];
+
+const TIER_BENEFITS: { label: string; tiers: Record<TierKey, boolean> }[] = [
+  {
+    label: 'Logo on Team Apparel & Website',
+    tiers: { bronze: true, silver: true, gold: true, platinum: true, title: true },
+  },
+  {
+    label: 'Social Media Recognition (Instagram, LinkedIn, Facebook)',
+    tiers: { bronze: false, silver: true, gold: true, platinum: true, title: true },
+  },
+  {
+    label: 'Corporate Banner Display',
+    tiers: { bronze: false, silver: false, gold: true, platinum: true, title: true },
+  },
+  {
+    label: 'Plane Wing Decals (Standard Size)',
+    tiers: { bronze: false, silver: false, gold: true, platinum: true, title: true },
+  },
+  {
+    label: 'Plane Wing Decals (Custom Size)',
+    tiers: { bronze: false, silver: false, gold: false, platinum: true, title: true },
+  },
+  {
+    label: 'Internal Recruitment Access',
+    tiers: { bronze: false, silver: false, gold: false, platinum: true, title: true },
+  },
+  {
+    label: 'Aerial Banner Display',
+    tiers: { bronze: false, silver: false, gold: false, platinum: true, title: true },
+  },
+  {
+    label: 'Plane Livery Preference',
+    tiers: { bronze: false, silver: false, gold: false, platinum: false, title: true },
+  },
+];
+
+const PACKAGE_URL = `${import.meta.env.BASE_URL}sponsorship-package.pdf`;
 
 export default function Sponsor() {
 
@@ -53,7 +111,7 @@ export default function Sponsor() {
     <div className="min-h-screen bg-[#06121f]">
 
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-[85vh] flex items-center pt-36 pb-20 lg:pt-44 lg:pb-24 overflow-hidden">
+      <section className="relative min-h-[85vh] flex items-center pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={HeroSponsorBg}
@@ -66,7 +124,7 @@ export default function Sponsor() {
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-aero-mid-blue/15 blur-[150px] rounded-full pointer-events-none" />
 
         <MarginWrapper className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
               <Reveal direction="up" delay={0.1}>
                 <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-6 flex items-center gap-4">
@@ -74,26 +132,28 @@ export default function Sponsor() {
                 </p>
               </Reveal>
               <Reveal direction="up" delay={0.2}>
-                <h1 className="font-titillium font-semibold text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-8 text-glow">
+                <h1 className="font-titillium font-semibold text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-6 sm:mb-8 text-glow">
                   BECOME A<br />SPONSOR
                 </h1>
               </Reveal>
               <Reveal direction="up" delay={0.3}>
-                <p className="font-lato text-xl text-white/70 leading-relaxed max-w-2xl border-l-4 border-aero-yellow pl-6 mb-10">
+                <p className="font-lato text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl border-l-4 border-aero-yellow pl-5 sm:pl-6 mb-8 sm:mb-10">
                   Help us push the boundaries of student-led aerospace engineering. Your support fuels hands-on aircraft manufacturing, autonomous avionics, and international competition excellence.
                 </p>
               </Reveal>
               <Reveal direction="up" delay={0.4}>
-                <div className="flex flex-wrap gap-5">
-                  <Button
-                    destination="/sponsorship-package.pdf"
+                <div className="flex flex-wrap gap-4 sm:gap-5">
+                  <a
+                    href={PACKAGE_URL}
                     target="_blank"
-                    value="View Sponsorship Package"
-                    variant="yellow"
-                  />
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center font-titillium font-semibold tracking-widest text-sm px-7 sm:px-8 py-3.5 uppercase transition-all duration-300 backdrop-blur-sm whitespace-nowrap bg-aero-yellow text-aero-navy border border-aero-yellow hover:bg-white/80 hover:border-white/80 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                  >
+                    View Sponsorship Package
+                  </a>
                   <Button
-                    destination="#sponsorship-package"
-                    value="Contact & Tiers"
+                    destination="#tiers"
+                    value="Explore Tiers"
                     variant="outline"
                   />
                 </div>
@@ -104,7 +164,7 @@ export default function Sponsor() {
               <Reveal direction="right" delay={0.25}>
                 <div className="relative">
                   <div className="absolute -inset-1 bg-gradient-to-br from-aero-mid-blue/35 to-white/10 rounded-2xl blur-xl pointer-events-none" />
-                  <div className="relative glass-panel rounded-2xl border border-white/15 p-7 md:p-9 shadow-2xl">
+                  <div className="relative glass-panel rounded-2xl border border-white/15 p-6 sm:p-7 md:p-9 shadow-2xl">
                     <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-xs mb-5 flex items-center gap-3">
                       <span className="w-6 h-[1px] bg-aero-yellow" /> Sponsorship Impact
                     </p>
@@ -113,7 +173,7 @@ export default function Sponsor() {
                       {HERO_HIGHLIGHTS.map((item) => (
                         <div
                           key={item.label}
-                          className="rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3.5"
+                          className="rounded-xl bg-white/[0.04] border border-white/10 px-3.5 sm:px-4 py-3.5"
                         >
                           <div className="font-titillium font-semibold text-2xl md:text-3xl text-white leading-none">
                             {item.value}
@@ -128,11 +188,11 @@ export default function Sponsor() {
                     <ul className="space-y-3 font-lato text-sm text-white/70 mb-6">
                       <li className="flex items-start gap-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-aero-yellow mt-2 shrink-0" />
-                        <span>Brand visibility on competition aircraft, apparel, and digital channels</span>
+                        <span>Brand visibility on competition aircraft, team apparel, and digital channels</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-aero-light-blue mt-2 shrink-0" />
-                        <span>Direct connections with driven UBC engineering and software students</span>
+                        <span>Direct recruitment access to UBC engineering and software students</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-aero-yellow mt-2 shrink-0" />
@@ -144,15 +204,15 @@ export default function Sponsor() {
                       href="mailto:sponsor@ubcaerodesign.com"
                       className="group flex items-center justify-between gap-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 hover:bg-white/10 px-4 py-3 transition-all duration-300"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-lato text-[10px] tracking-[0.18em] uppercase text-white/45">
                           Sponsorship Inquiries
                         </p>
-                        <p className="font-titillium font-semibold text-sm text-white">
+                        <p className="font-titillium font-semibold text-sm text-white truncate">
                           sponsor@ubcaerodesign.com
                         </p>
                       </div>
-                      <span className="font-titillium text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all">
+                      <span className="font-titillium text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0">
                         →
                       </span>
                     </a>
@@ -167,7 +227,7 @@ export default function Sponsor() {
       {/* ═══════════════ HOW SPONSORS HELP US ═══════════════ */}
       <Section>
         <MarginWrapper>
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
 
             {/* Left — Image */}
             <Reveal direction="left" className="lg:w-1/2 w-full">
@@ -177,7 +237,7 @@ export default function Sponsor() {
                   <img
                     src={SponsorPhoto1}
                     alt="UBC AeroDesign plane in flight"
-                    className="w-full h-[500px] object-cover transform group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-[320px] sm:h-[420px] lg:h-[500px] object-cover transform group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06121f]/50 to-transparent" />
                 </div>
@@ -194,7 +254,7 @@ export default function Sponsor() {
               </h2>
               <div className="space-y-5">
                 <p className="font-lato text-lg text-white/65 leading-relaxed">
-                  The SAE AeroDesign Competition is our annual challenge. It shifts in missions and classes (Micro, Regular, & Advanced), requiring crafting efficient, lightweight aircraft. Amidst diverse global teams, we prove our mettle.
+                  The SAE AeroDesign Competition is our annual challenge. It shifts in missions and classes (Micro & Advanced), requiring crafting efficient, lightweight aircraft. Amidst diverse global teams, we prove our mettle.
                 </p>
                 <p className="font-lato text-lg text-white/65 leading-relaxed">
                   Our 20+ top placements among 40+ teams highlight our prowess. It's about facing challenges, real competition, and growth. Join us as we pursue higher heights and harness the competitive spirit that propels our journey.
@@ -211,7 +271,7 @@ export default function Sponsor() {
       {/* ═══════════════ HOW WE GIVE BACK ═══════════════ */}
       <Section>
         <MarginWrapper>
-          <div className="flex flex-col lg:flex-row-reverse gap-16 lg:gap-24 items-center">
+          <div className="flex flex-col lg:flex-row-reverse gap-12 lg:gap-24 items-center">
 
             {/* Right — Image */}
             <Reveal direction="right" className="lg:w-1/2 w-full">
@@ -221,7 +281,7 @@ export default function Sponsor() {
                   <img
                     src={SponsorPhoto2}
                     alt="UBC AeroDesign workspace"
-                    className="w-full h-[500px] object-cover transform group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-[320px] sm:h-[420px] lg:h-[500px] object-cover transform group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06121f]/50 to-transparent" />
                 </div>
@@ -256,7 +316,7 @@ export default function Sponsor() {
       <Section>
         <MarginWrapper>
           <Reveal>
-            <div className="text-center mb-14">
+            <div className="text-center mb-12 sm:mb-14">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4">Our Partners</p>
               <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white">
                 2025-2026 CURRENT SPONSORS
@@ -266,18 +326,209 @@ export default function Sponsor() {
 
           <Reveal delay={0.1}>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
-              {SPONSOR_LOGOS.map((logo, i) => (
-                <div
-                  key={i}
-                  className="glass-panel rounded-xl p-3 md:p-4 flex items-center justify-center border border-white/10 hover:border-white/35 hover:bg-aero-dark-blue/80 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,53,101,0.45)] transition-all duration-300 group aspect-[16/10]"
-                >
+              {SPONSOR_LOGOS.map((logo) => {
+                const cardClasses =
+                  'relative glass-panel rounded-xl p-3 md:p-4 flex items-center justify-center border border-white/10 hover:border-white/35 hover:bg-aero-dark-blue/80 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,53,101,0.45)] transition-all duration-300 group aspect-[16/10]';
+
+                const imgNode = (
                   <img
                     src={logo.src}
                     alt={logo.alt}
-                    className="max-h-16 md:max-h-20 max-w-[90%] object-contain opacity-100 transition-transform duration-300 group-hover:scale-110 logo-white-outline"
+                    className={clsx(
+                      'max-h-16 md:max-h-20 max-w-[90%] object-contain opacity-100 transition-transform duration-300 group-hover:scale-110',
+                      logo.isJpg ? 'rounded-md' : 'logo-white-outline'
+                    )}
                   />
-                </div>
-              ))}
+                );
+
+                if (logo.url) {
+                  return (
+                    <a
+                      key={logo.alt}
+                      href={logo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${logo.alt} website`}
+                      title={logo.alt}
+                      className={cardClasses}
+                    >
+                      {imgNode}
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2.5 right-2.5 text-[11px] text-white/0 group-hover:text-white/60 transition-colors"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  );
+                }
+
+                return (
+                  <div key={logo.alt} title={logo.alt} className={cardClasses}>
+                    {imgNode}
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+        </MarginWrapper>
+      </Section>
+
+      <SectionDivider />
+
+      {/* ═══════════════ SPONSOR TIERS & BENEFITS ═══════════════ */}
+      <Section id="tiers" alt>
+        <MarginWrapper>
+          <Reveal>
+            <div className="max-w-3xl mb-12">
+              <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center gap-4">
+                <span className="w-8 h-[1px] bg-aero-yellow" /> 2026–2027 Tiers
+              </p>
+              <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white leading-tight mb-4">
+                SPONSOR TIERS &amp; BENEFITS
+              </h2>
+              <p className="font-lato text-white/65 text-base sm:text-lg leading-relaxed">
+                All contribution values are in CAD. As one of UBC’s longest-running engineering design teams, we ensure every partner receives meaningful recognition across our aircraft, apparel, and campus outreach.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Desktop Comparison Matrix */}
+          <Reveal delay={0.1}>
+            <div className="hidden lg:block glass-panel rounded-2xl border border-white/10 overflow-hidden">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-white/10 bg-white/[0.03]">
+                    <th className="py-6 px-6 font-titillium font-semibold text-sm tracking-[0.15em] uppercase text-white/75 w-[32%]">
+                      Benefit
+                      <span className="block font-lato font-normal text-xs normal-case tracking-normal text-white/40 mt-1">
+                        Values in CAD
+                      </span>
+                    </th>
+                    {SPONSOR_TIERS.map((tier) => (
+                      <th
+                        key={tier.key}
+                        className={clsx(
+                          'py-6 px-4 text-center border-l border-white/10',
+                          tier.featured && 'bg-aero-mid-blue/35'
+                        )}
+                      >
+                        <span
+                          className={clsx(
+                            'inline-block font-titillium font-semibold text-xs tracking-[0.16em] uppercase px-3 py-1 rounded-full border mb-2',
+                            tier.badgeClass
+                          )}
+                        >
+                          {tier.name}
+                        </span>
+                        <div className="font-titillium font-semibold text-2xl text-white">
+                          {tier.amount}
+                        </div>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {TIER_BENEFITS.map((benefit, idx) => (
+                    <tr
+                      key={benefit.label}
+                      className={clsx(
+                        'border-b border-white/5 last:border-b-0 transition-colors hover:bg-white/[0.03]',
+                        idx % 2 === 1 && 'bg-white/[0.015]'
+                      )}
+                    >
+                      <td className="py-4 px-6 font-lato text-sm text-white/80">
+                        {benefit.label}
+                      </td>
+                      {SPONSOR_TIERS.map((tier) => {
+                        const included = benefit.tiers[tier.key];
+                        return (
+                          <td
+                            key={tier.key}
+                            className={clsx(
+                              'py-4 px-4 text-center border-l border-white/10',
+                              tier.featured && 'bg-aero-mid-blue/20'
+                            )}
+                          >
+                            {included ? (
+                              <span
+                                aria-label="Included"
+                                className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 text-white text-xs font-bold"
+                              >
+                                ✓
+                              </span>
+                            ) : (
+                              <span aria-label="Not included" className="text-white/20 text-sm">
+                                —
+                              </span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile & Tablet Stacked Tier Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:hidden">
+              {SPONSOR_TIERS.map((tier) => {
+                const includedBenefits = TIER_BENEFITS.filter((b) => b.tiers[tier.key]);
+                return (
+                  <div
+                    key={tier.key}
+                    className={clsx(
+                      'glass-panel rounded-2xl p-6 border flex flex-col',
+                      tier.borderClass,
+                      tier.featured && 'sm:col-span-2 bg-aero-mid-blue/20'
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-white/10">
+                      <span
+                        className={clsx(
+                          'inline-block font-titillium font-semibold text-xs tracking-[0.16em] uppercase px-3 py-1 rounded-full border',
+                          tier.badgeClass
+                        )}
+                      >
+                        {tier.name}
+                      </span>
+                      <span className="font-titillium font-semibold text-2xl text-white">
+                        {tier.amount} <span className="text-xs font-lato text-white/45">CAD</span>
+                      </span>
+                    </div>
+                    <ul className="space-y-2.5">
+                      {includedBenefits.map((benefit) => (
+                        <li key={benefit.label} className="flex items-start gap-2.5 font-lato text-sm text-white/80">
+                          <span className="text-aero-light-blue font-bold shrink-0 mt-0.5">✓</span>
+                          <span>{benefit.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.15}>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="glass-panel rounded-xl p-5 border border-white/10">
+                <p className="font-titillium font-semibold text-xs tracking-[0.18em] uppercase text-aero-light-blue mb-1.5">
+                  Contributor Status (&lt; $250 CAD)
+                </p>
+                <p className="font-lato text-sm text-white/60 leading-relaxed">
+                  Contributions under $250 CAD receive contributor status with your logo featured on our team website (excluding team apparel).
+                </p>
+              </div>
+              <div className="glass-panel rounded-xl p-5 border border-white/10">
+                <p className="font-titillium font-semibold text-xs tracking-[0.18em] uppercase text-aero-light-blue mb-1.5">
+                  Title Sponsorship Allocation
+                </p>
+                <p className="font-lato text-sm text-white/60 leading-relaxed">
+                  If the $10,000+ Title tier threshold is not reached by a single sponsor, the next highest donor receives Title Sponsorship privileges.
+                </p>
+              </div>
             </div>
           </Reveal>
         </MarginWrapper>
@@ -288,7 +539,7 @@ export default function Sponsor() {
       {/* ═══════════════ SPONSORSHIP PACKAGE ═══════════════ */}
       <Section id="sponsorship-package">
         <MarginWrapper>
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
 
             {/* Left — Package info */}
             <Reveal direction="left" className="lg:w-1/2 w-full">
@@ -299,22 +550,24 @@ export default function Sponsor() {
                 SPONSORSHIP<br />PACKAGE
               </h2>
               <p className="font-lato text-lg text-white/65 leading-relaxed mb-10">
-                Details involving sponsorship tiers, sponsorship benefits, our 2025–2026 financial plan, and more can be found in our sponsorship package.
+                Full details covering sponsorship tiers, benefits, our $35,500 CAD 2026–2027 budget plan, and competition aircraft specs can be found in our sponsorship package.
               </p>
-              <Button
-                destination="/sponsorship-package.pdf"
+              <a
+                href={PACKAGE_URL}
                 target="_blank"
-                value="View Sponsorship Package"
-                variant="yellow"
-              />
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center font-titillium font-semibold tracking-widest text-sm px-8 py-3.5 uppercase transition-all duration-300 backdrop-blur-sm whitespace-nowrap bg-aero-yellow text-aero-navy border border-aero-yellow hover:bg-white/80 hover:border-white/80 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+              >
+                View Sponsorship Package
+              </a>
             </Reveal>
 
             {/* Right — Contact card */}
             <Reveal direction="right" className="lg:w-1/2 w-full">
               <div className="relative">
                 <div className="absolute -inset-1 bg-gradient-to-br from-aero-mid-blue/30 to-aero-yellow/10 rounded-2xl blur-xl" />
-                <div className="relative glass-panel rounded-2xl border border-white/10 p-10 md:p-14">
-                  <div className="mb-10">
+                <div className="relative glass-panel rounded-2xl border border-white/10 p-6 sm:p-10 md:p-14">
+                  <div className="mb-8 sm:mb-10">
                     <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-3">Let's Get In Touch</p>
                     <h3 className="font-titillium font-semibold text-3xl text-white mb-4">CONTACT US</h3>
                     <p className="font-lato text-white/55 leading-relaxed">
@@ -324,18 +577,18 @@ export default function Sponsor() {
 
                   <a
                     href="mailto:sponsor@ubcaerodesign.com"
-                    className="group inline-flex items-center gap-4 py-5 px-8 rounded-xl bg-white/5 border border-white/10 hover:border-aero-yellow/50 hover:bg-aero-yellow/5 transition-all duration-300 w-full"
+                    className="group inline-flex items-center gap-4 py-4 px-5 sm:py-5 sm:px-8 rounded-xl bg-white/5 border border-white/10 hover:border-aero-yellow/50 hover:bg-aero-yellow/5 transition-all duration-300 w-full"
                   >
                     {/* Mail icon */}
-                    <div className="w-12 h-12 rounded-full bg-aero-yellow/10 flex items-center justify-center shrink-0 group-hover:bg-aero-yellow/20 transition-colors">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-aero-yellow/10 flex items-center justify-center shrink-0 group-hover:bg-aero-yellow/20 transition-colors">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-aero-yellow">
                         <rect x="2" y="4" width="20" height="16" rx="2" />
                         <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                       </svg>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-lato text-xs text-white/40 tracking-widest uppercase mb-1">Email</p>
-                      <p className="font-titillium font-semibold text-aero-yellow group-hover:text-white transition-colors">
+                      <p className="font-titillium font-semibold text-sm sm:text-base text-aero-yellow group-hover:text-white transition-colors truncate">
                         sponsor@ubcaerodesign.com
                       </p>
                     </div>

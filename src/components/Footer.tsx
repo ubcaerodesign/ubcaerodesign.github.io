@@ -61,16 +61,16 @@ export default function Footer() {
             </p>
             
             <div className="flex gap-4">
-              <a href="https://www.instagram.com/ubcaerodesign/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+              <a href="https://www.instagram.com/ubcaerodesign/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                 <img src={InstagramIcon} alt="Instagram" className="w-4 h-4 opacity-70 group-hover:opacity-100 invert" />
               </a>
-              <a href="https://www.facebook.com/UBCAeroDesign" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+              <a href="https://www.facebook.com/UBCAeroDesign" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                 <img src={FacebookIcon} alt="Facebook" className="w-4 h-4 opacity-70 group-hover:opacity-100 invert" />
               </a>
-              <a href="https://ca.linkedin.com/company/ubc-aerodesign" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+              <a href="https://ca.linkedin.com/company/ubc-aerodesign" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                 <img src={LinkedinIcon} alt="LinkedIn" className="w-4 h-4 opacity-70 group-hover:opacity-100 invert" />
               </a>
-              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" aria-label="Discord" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                 <img src={DiscordIcon} alt="Discord" className="w-4 h-4 opacity-70 group-hover:opacity-100 invert" />
               </a>
             </div>
@@ -111,14 +111,10 @@ export default function Footer() {
 
         </div>
 
-        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-lato text-xs text-white/30">
             © {new Date().getFullYear()} UBC AeroDesign. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link to="/privacy" className="font-lato text-xs text-white/30 hover:text-white/70 transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="font-lato text-xs text-white/30 hover:text-white/70 transition-colors">Terms of Service</Link>
-          </div>
         </div>
       </div>
     </footer>

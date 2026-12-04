@@ -1,9 +1,6 @@
 import { useEffect } from 'react';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
-import TeamImage from './../assets/images/team/UBC AeroDesign 2025 Competition Team.jpg';
-import WhyAero from './../assets/images/team/whyaero.jpg';
-import AboutCTA from './../assets/images/backgrounds/About CTA.jpeg';
 import TeamPhoto from './../assets/images/team/2026 Team Photo.jpg';
 import TeamBreakdown from './../assets/images/team/Team Breakdown.svg';
 import MemberPlaceholder from './../assets/members/placeholder.svg';
@@ -12,7 +9,6 @@ import MemberColtenRockford from './../assets/members/colten_rockford.webp';
 import MemberJustinYoon from './../assets/members/justin_yoon.webp';
 import MemberElijahStewart from './../assets/members/elijah_stewart.webp';
 import MemberMelodyLeung from './../assets/members/melody_leung.webp';
-// import MemberBenjaminChen from './../assets/members/benjamin_chen.webp';
 import MemberAdrianSuhenda from './../assets/members/adrian_suhenda.webp';
 import MemberArshiaSorourian from './../assets/members/arshia_sorourian.webp';
 import MemberPasinduRathnayakaMudiyanselage from './../assets/members/pasindu_rathnayaka_mudiyanselage.webp';
@@ -28,21 +24,16 @@ import MemberMarvinChen from './../assets/members/marvin_chen.webp';
 import MemberMckennaWhite from './../assets/members/mckenna_white.webp';
 import MemberSebastianForrest from './../assets/members/sebastian_forrest.webp';
 import MemberWinstonLi from './../assets/members/winston_li.webp';
-// import memberJosephEstante from './../assets/members/joseph_estante.webp';
-// import memberQuinnKalheim from './../assets/members/quinn_kalheim.webp';
-// import memberJapanjotDhaliwal from './../assets/members/japanjot_dhaliwal.webp';
 import memberLeoLin from './../assets/members/leo_lin.webp';
 import memberIsaacSantos from './../assets/members/isaac_santos.webp';
 import memberOwenBaldwin from './../assets/members/owen_baldwin.webp';
 import memberJerryWang from './../assets/members/jerry_wang.webp';
-// import memberPeterWang from './../assets/members/peter_wang.webp';
 import memberJordanChong from './../assets/members/jordan_chong.webp';
 import memberHouzeGuo from './../assets/members/houze_guo.webp';
 import memberAlexSung from './../assets/members/alex_sung.webp';
 import memberDianaUrbanczyk from './../assets/members/diana_urbanczyk.webp';
 import memberMyronWiebe from './../assets/members/myron_wiebe.webp';
 import memberStefanDmitrovic from './../assets/members/stefan_dmitrovic.webp';
-// import memberYurielDimayacyac from './../assets/members/yuriel_dimayacyac.webp';
 import memberEthanDart from './../assets/members/ethan_dart.webp';
 import memberWilfordLiu from './../assets/members/wilford_liu.webp';
 import memberSandraZhang from './../assets/members/sandra_zhang.webp';
@@ -50,8 +41,6 @@ import memberAmandaHuang from './../assets/members/amanda_huang.webp';
 import memberEmmaGao from './../assets/members/emma_gao.webp';
 import memberTonyXu from './../assets/members/tony_xu.webp';
 import memberDipanshJoshi from './../assets/members/dipansh_joshi.webp';
-// import memberAndrewYeh from './../assets/members/andrew_yeh.webp';
-// import memberEllaYan from './../assets/members/ella_yan.webp';
 import memberWeymenKoo from './../assets/members/weymen_koo.webp';
 import memberMatthewSeanSugiamto from './../assets/members/matthew_sean_sugiamto.webp';
 import memberAuroraRolfe from './../assets/members/aurora_rolfe.webp';
@@ -63,8 +52,6 @@ import memberStephanieChang from './../assets/members/stephanie_chang.webp';
 import memberAydenNguyen from './../assets/members/ayden_nguyen.webp';
 import memberRadmanYaghoobiVayeghan from './../assets/members/radman_yaghoobi_vayeghan.webp';
 import memberSamSalehi from './../assets/members/sam_salehi.webp';
-// import memberSinaMahdavi from './../assets/members/sina_mahdavi.webp';
-// import memberGovindSuresh from './../assets/members/govind_suresh.webp';
 import memberRonKitainik from './../assets/members/ron_kitainik.webp';
 import memberInderveerSidhu from './../assets/members/inderveer_sidhu.webp';
 import memberAmjadYaghi from './../assets/members/amjad_yaghi.webp';
@@ -73,8 +60,6 @@ import memberVukTacic from './../assets/members/vuk_tacic.webp';
 import memberJasperWang from './../assets/members/jasper_wang.webp';
 import memberKyleShek from './../assets/members/kyle_shek.webp';
 import memberEthanSu from './../assets/members/ethan_su.webp';
-// import memberAnasAhmed from './../assets/members/anas_ahmed.webp';
-// import memberJeffersonAbrahamDermawan from './../assets/members/jefferson_abraham_dermawan.webp';
 import memberVictorWu from './../assets/members/victor_wu.webp';
 import memberJonathanChen from './../assets/members/jonathan_chen.webp';
 
@@ -209,7 +194,6 @@ const TEAM_ROSTER = {
     },
     {
       name: 'Admin',
-      //director: { name: '', role: 'Director' },
       subteams: [
         {
           name: 'External',
@@ -243,7 +227,7 @@ const SHOW_PHOTOS = true;
 
 const MemberCard = ({ member, isDirector = false }: { member: Member; isDirector?: boolean }) => {
   return (
-    <div className={`flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5 border border-transparent hover:border-white/10 ${isDirector ? 'bg-white/5 border-white/5' : ''}`}>
+    <div className={`flex items-center gap-4 p-3 sm:p-4 rounded-xl transition-all duration-300 hover:bg-white/5 border border-transparent hover:border-white/10 ${isDirector ? 'bg-white/5 border-white/5' : ''}`}>
       {SHOW_PHOTOS && (
         <div className={`relative shrink-0 overflow-hidden rounded-full ${isDirector ? 'w-16 h-16 md:w-20 md:h-20' : 'w-12 h-12 md:w-14 md:h-14'} bg-white/5 border border-white/10 flex items-center justify-center text-white/50`}>
           {member.photo ? (
@@ -253,8 +237,8 @@ const MemberCard = ({ member, isDirector = false }: { member: Member; isDirector
           )}
         </div>
       )}
-      <div>
-        <p className={`font-titillium font-semibold text-white ${isDirector ? 'text-lg md:text-xl' : 'text-sm md:text-base'}`}>{member.name}</p>
+      <div className="min-w-0">
+        <p className={`font-titillium font-semibold text-white break-words ${isDirector ? 'text-lg md:text-xl' : 'text-sm md:text-base'}`}>{member.name}</p>
         <p className={`font-lato text-aero-yellow uppercase tracking-widest mt-1 ${isDirector ? 'text-xs md:text-sm' : 'text-[10px] md:text-xs'}`}>{member.role}</p>
       </div>
     </div>
@@ -271,7 +255,7 @@ export default function Team() {
   return (
     <div className="min-h-screen bg-[#06121f]">
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-screen flex flex-col items-center justify-end overflow-hidden pb-16">
+      <section className="relative min-h-[85vh] sm:min-h-screen flex flex-col items-center justify-end overflow-hidden pb-14 sm:pb-16">
         {/* Full-screen team photo */}
         <div className="absolute inset-0">
           <img src={TeamPhoto} alt="UBC AeroDesign Team" className="w-full h-full object-cover"/>
@@ -292,12 +276,12 @@ export default function Team() {
             </h1>
           </Reveal>
           <Reveal direction="up" delay={0.2}>
-            <p className="font-titillium font-semibold text-white/60 tracking-[0.3em] uppercase text-sm mb-8">
+            <p className="font-titillium font-semibold text-white/60 tracking-[0.22em] sm:tracking-[0.3em] uppercase text-xs sm:text-sm mb-6 sm:mb-8">
               Engineering Tomorrow's Aircraft Through Collaboration
             </p>
           </Reveal>
           <Reveal direction="up" delay={0.3}>
-            <p className="font-lato text-white/55 text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="font-lato text-white/55 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
               UBC AeroDesign is a passionate and diverse group of students dedicated to advancing aerospace innovation. By fostering collaboration across disciplines, we provide a supportive environment where members develop technical and professional skills — from aerodynamics to avionics.
             </p>
           </Reveal>
@@ -307,7 +291,7 @@ export default function Team() {
       {/* ═══════════════ TEAM STRUCTURE ═══════════════ */}
       <Section id="structure">
         <MarginWrapper>
-          <Reveal className="mb-16">
+          <Reveal className="mb-12 sm:mb-16">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
                 <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center gap-4">
@@ -324,15 +308,15 @@ export default function Team() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden mb-16">
-              <div className="bg-[#06121f] p-10 group hover:bg-aero-dark-blue transition-colors duration-300">
-                <div className="font-titillium font-semibold text-7xl text-white/10 mb-4 group-hover:text-white/20 transition-colors">4</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden mb-12 sm:mb-16">
+              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300">
+                <div className="font-titillium font-semibold text-6xl sm:text-7xl text-white/10 mb-4 group-hover:text-white/20 transition-colors">4</div>
                 <h3 className="font-titillium font-semibold text-2xl text-white mb-2">Divisions</h3>
                 <p className="font-lato text-sm text-white/45 leading-relaxed">Admin, Micro Mechanical (MCR), Advanced Mechanical (ADV), and Avionics (AVI) — each tackling distinct mission profiles or responsibilities.</p>
               </div>
 
-              <div className="bg-[#06121f] p-10 group hover:bg-aero-dark-blue transition-colors duration-300 border-l border-white/5">
-                <div className="font-titillium font-semibold text-7xl text-aero-light-blue/20 mb-4 group-hover:text-aero-light-blue/40 transition-colors">7</div>
+              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 md:border-l border-white/5">
+                <div className="font-titillium font-semibold text-6xl sm:text-7xl text-aero-light-blue/20 mb-4 group-hover:text-aero-light-blue/40 transition-colors">7</div>
                 <h3 className="font-titillium font-semibold text-2xl text-white mb-2">Technical Subteams</h3>
                 <p className="font-lato text-sm text-white/45 leading-relaxed mb-6">MCR Airfoils, MCR Fuselage, ADV Airfoils, ADV Fuselage, AVI Firmware, AVI Software, and AVI Hardware.</p>
                 <Button
@@ -343,8 +327,8 @@ export default function Team() {
                 />
               </div>
 
-              <div className="bg-[#06121f] p-10 group hover:bg-aero-dark-blue transition-colors duration-300 border-l border-white/5">
-                <div className="font-titillium font-semibold text-7xl text-aero-yellow/20 mb-4 group-hover:text-aero-yellow/40 transition-colors">7</div>
+              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 md:border-l border-white/5">
+                <div className="font-titillium font-semibold text-6xl sm:text-7xl text-aero-yellow/20 mb-4 group-hover:text-aero-yellow/40 transition-colors">7</div>
                 <h3 className="font-titillium font-semibold text-2xl text-white mb-2">Admin Subteams</h3>
                 <p className="font-lato text-sm text-white/45 leading-relaxed mb-6">Finance, Flight Operations, Marketing, PR & Events, Safety, Sponsorship, and Workspace.</p>
                 <Button
@@ -358,7 +342,7 @@ export default function Team() {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="glass-panel rounded-2xl p-8 md:p-12 flex justify-center">
+            <div className="glass-panel rounded-2xl p-5 sm:p-8 md:p-12 flex justify-center">
               <img
                 src={TeamBreakdown}
                 alt="Team Breakdown"
@@ -370,10 +354,10 @@ export default function Team() {
       </Section>
 
       {/* ═══════════════ 2026/2027 TEAM ═══════════════ */}
-      <Section id="members" className="pt-24 pb-16">
+      <Section id="members" className="pt-16 sm:pt-24 pb-16">
         <MarginWrapper>
           <Reveal>
-            <div className="mb-16 text-center max-w-2xl mx-auto">
+            <div className="mb-12 sm:mb-16 text-center max-w-2xl mx-auto">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4">
                 Our People
               </p>
@@ -385,8 +369,8 @@ export default function Team() {
 
           {/* Captain */}
           <Reveal delay={0.1}>
-            <div className="flex justify-center mb-20">
-              <div className="glass-panel p-8 md:p-12 rounded-3xl w-full max-w-2xl">
+            <div className="flex justify-center mb-16 sm:mb-20">
+              <div className="glass-panel p-6 sm:p-8 md:p-12 rounded-3xl w-full max-w-2xl">
                 <div className="flex flex-col items-center text-center">
                   <p className="font-titillium font-semibold text-white/40 tracking-[0.2em] uppercase text-sm mb-8 flex items-center gap-4">
                     <span className="w-8 h-[1px] bg-white/20" /> Leadership <span className="w-8 h-[1px] bg-white/20" />
@@ -408,12 +392,12 @@ export default function Team() {
           </Reveal>
 
           {/* Divisions */}
-          <div className="space-y-24">
+          <div className="space-y-16 sm:space-y-24">
             {TEAM_ROSTER.divisions.map((division, divIdx) => (
               <Reveal key={division.name} delay={0.1 + divIdx * 0.1}>
                 <div className="relative">
                   {/* Division Header */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-white/10 pb-8 mb-12 gap-6">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-white/10 pb-6 sm:pb-8 mb-8 sm:mb-12 gap-6">
                     <div>
                       <h3 className="font-titillium font-semibold text-3xl md:text-4xl text-white mb-2">
                         {division.name} Division
@@ -427,14 +411,14 @@ export default function Team() {
                   </div>
 
                   {/* Subteams */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12">
                     {division.subteams.map((subteam) => (
-                      <div key={subteam.name} className="glass-panel p-8 rounded-2xl">
+                      <div key={subteam.name} className="glass-panel p-5 sm:p-8 rounded-2xl">
                         <h4 className="font-titillium font-semibold text-xl text-white mb-6 flex items-center gap-3">
                           <span className="w-2 h-2 rounded-full bg-aero-light-blue" />
                           {subteam.name}
                         </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                           {subteam.members.map((member) => (
                             <MemberCard key={member.name} member={member} />
                           ))}
@@ -450,7 +434,6 @@ export default function Team() {
       </Section>
 
       <SectionDivider />
-
 
     </div>
   );

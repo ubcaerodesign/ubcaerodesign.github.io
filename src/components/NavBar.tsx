@@ -50,16 +50,25 @@ export default function NavBar() {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   return (
     <>
       <nav className={clsx(
         'fixed top-0 left-0 right-0 z-[1000] transition-all duration-500',
-        scrolled ? 'glass-nav py-4' : 'bg-transparent py-6'
+        scrolled ? 'glass-nav py-4' : 'bg-transparent py-5 md:py-6'
       )}>
         <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
           
           <Link to="/" className="z-[1001] transition-transform hover:scale-105 duration-300">
-            <img src={WhiteLogo} alt="UBC AeroDesign" className="w-[160px] md:w-[180px]" />
+            <img src={WhiteLogo} alt="UBC AeroDesign" className="w-[150px] sm:w-[160px] md:w-[180px]" />
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
@@ -87,9 +96,12 @@ export default function NavBar() {
           </div>
 
           <button
-            className="lg:hidden relative w-8 h-6 z-[1001] flex flex-col justify-between group"
+            type="button"
+            className="lg:hidden relative w-8 h-6 z-[1001] flex flex-col justify-between group cursor-pointer"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav-menu"
           >
             <span className={clsx('w-full h-[2px] bg-white transition-all duration-300', open && 'rotate-45 translate-y-[11px]')} />
             <span className={clsx('w-full h-[2px] bg-white transition-all duration-300', open && 'opacity-0')} />
@@ -99,11 +111,15 @@ export default function NavBar() {
       </nav>
 
       {/* Mobile Menu */}
-      <div className={clsx(
-        'fixed inset-0 z-[999] bg-aero-navy/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 transition-all duration-500',
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-      )}>
-        <div className="flex flex-col items-center gap-6 text-xl">
+      <div
+        id="mobile-nav-menu"
+        aria-hidden={!open}
+        className={clsx(
+          'fixed inset-0 z-[999] bg-aero-navy/95 backdrop-blur-xl flex flex-col items-center justify-center overflow-y-auto py-24 px-6 transition-all duration-500',
+          open ? 'opacity-100 pointer-events-auto visible' : 'opacity-0 pointer-events-none invisible'
+        )}
+      >
+        <div className="flex flex-col items-center gap-5 text-xl my-auto">
           <NavLink destination="/" value="Home" onClick={() => setOpen(false)} />
           <NavLink destination="/about" value="About" onClick={() => setOpen(false)} />
           <NavLink destination="/aircraft" value="Aircraft" onClick={() => setOpen(false)} />
@@ -111,22 +127,24 @@ export default function NavBar() {
           <NavLink destination="/recruitment" value="Recruitment" onClick={() => setOpen(false)} />
           <NavLink destination="/sponsor" value="Sponsor" onClick={() => setOpen(false)} />
           
-          <Link
-            to="https://donate.give.ubc.ca/page/80953/donate/1?transaction.dirgift=UBC+AeroDesign%20O112"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="mt-4 font-titillium font-semibold text-sm tracking-widest text-white border border-white/30 px-8 py-3"
-          >
-            SUPPORT US
-          </Link>
-          <Link
-            to="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-4 font-titillium font-semibold text-sm tracking-widest text-aero-navy bg-aero-yellow px-8 py-3"
-          >
-            CONTACT US
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
+            <Link
+              to="https://donate.give.ubc.ca/page/80953/donate/1?transaction.dirgift=UBC+AeroDesign%20O112"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="w-full sm:w-auto text-center font-titillium font-semibold text-sm tracking-widest text-white border border-white/30 px-8 py-3"
+            >
+              SUPPORT US
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="w-full sm:w-auto text-center font-titillium font-semibold text-sm tracking-widest text-aero-navy bg-aero-yellow px-8 py-3"
+            >
+              CONTACT US
+            </Link>
+          </div>
         </div>
       </div>
     </>

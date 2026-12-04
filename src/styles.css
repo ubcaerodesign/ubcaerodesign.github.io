@@ -77,60 +77,27 @@ section[id] {
   text-shadow: 0 0 30px rgba(201, 214, 234, 0.3);
 }
 
-/* ─── Reveal Animations ─── */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal-left--visible {
-  opacity: 1;
-  transform: translateX(0);
+/* ─── Animations ─── */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
 }
 
-.reveal-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal-right--visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* ─── Card Hover ─── */
-.hover-card {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hover-card:hover {
-  transform: translateY(-8px);
-  background: rgba(17, 40, 61, 0.7);
-  border-color: rgba(201, 214, 234, 0.3);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-/* ─── Accent Line ─── */
-.accent-line {
-  height: 2px;
-  width: 60px;
-  background: #ffffff;
-  display: block;
-  margin: 1.5rem 0;
-}
-
-/* ─── Legacy white-filter helper ─── */
-.filter-white {
-  filter: brightness(0) invert(1);
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 /* ─── Sponsor Marquee ─── */

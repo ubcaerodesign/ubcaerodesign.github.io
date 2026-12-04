@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
+import { MarginWrapper, Section, Reveal } from './../components/Sections';
 import { DISCORD_URL } from './../data/recruitment';
 import InstagramIcon from './../assets/icons/Instagram.svg';
 import FacebookIcon from './../assets/icons/Facebook.svg';
@@ -15,17 +15,17 @@ interface ContactEntryProps {
 
 function ContactEntry({ label, name, email }: ContactEntryProps) {
   return (
-    <div className="group py-8 border-b border-white/10 flex flex-col md:flex-row md:items-center gap-2 md:gap-12">
+    <div className="group py-6 sm:py-8 border-b border-white/10 flex flex-col md:flex-row md:items-center gap-2 md:gap-12">
       <div className="md:w-1/3 shrink-0">
         <span className="font-titillium font-semibold text-lg text-white group-hover:text-aero-light-blue transition-colors tracking-wide">
           {label}
         </span>
       </div>
-      <div className="md:w-2/3">
+      <div className="md:w-2/3 min-w-0">
         {name && <p className="font-lato text-white/70 text-sm mb-1">{name}</p>}
         <a
           href={`mailto:${email}`}
-          className="font-lato text-aero-yellow hover:text-white transition-colors"
+          className="font-lato text-aero-yellow hover:text-white transition-colors break-all"
         >
           {email}
         </a>
@@ -44,7 +44,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-[#06121f]">
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative pt-40 pb-24 lg:pt-52 lg:pb-32 overflow-hidden">
+      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-52 lg:pb-32 overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-aero-mid-blue/10 blur-[150px] rounded-full pointer-events-none" />
 
         <MarginWrapper className="relative z-10">
@@ -60,7 +60,7 @@ export default function Contact() {
               </h1>
             </Reveal>
             <Reveal direction="up" delay={0.3}>
-              <p className="font-lato text-xl text-white/60 leading-relaxed max-w-2xl border-l-4 border-aero-yellow pl-6">
+              <p className="font-lato text-lg sm:text-xl text-white/60 leading-relaxed max-w-2xl border-l-4 border-aero-yellow pl-5 sm:pl-6">
                 If you are interested in becoming a sponsor, interested in working with us, or simply learning more, please do not hesitate to contact us.
               </p>
             </Reveal>
@@ -71,11 +71,11 @@ export default function Contact() {
       {/* ═══════════════ CONTACT INFO ═══════════════ */}
       <Section>
         <MarginWrapper>
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+          <div className="flex flex-col lg:flex-row gap-14 lg:gap-24">
             {/* Left — emails */}
             <div className="lg:w-3/5">
               <Reveal>
-                <div className="mb-12">
+                <div className="mb-10 sm:mb-12">
                   <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4">Departments</p>
                   <h2 className="font-titillium font-semibold text-4xl text-white">REACH OUT</h2>
                 </div>
@@ -129,16 +129,16 @@ export default function Contact() {
                 <div>
                   <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-6">Follow Us</p>
                   <div className="flex gap-4">
-                    <a href="https://www.instagram.com/ubcaerodesign/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+                    <a href="https://www.instagram.com/ubcaerodesign/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                       <img src={InstagramIcon} alt="Instagram" className="w-5 h-5 opacity-70 group-hover:opacity-100 invert" />
                     </a>
-                    <a href="https://www.facebook.com/UBCAeroDesign" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+                    <a href="https://www.facebook.com/UBCAeroDesign" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                       <img src={FacebookIcon} alt="Facebook" className="w-5 h-5 opacity-70 group-hover:opacity-100 invert" />
                     </a>
-                    <a href="https://ca.linkedin.com/company/ubc-aerodesign" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+                    <a href="https://ca.linkedin.com/company/ubc-aerodesign" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                       <img src={LinkedinIcon} alt="LinkedIn" className="w-5 h-5 opacity-70 group-hover:opacity-100 invert" />
                     </a>
-                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" aria-label="Discord" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                       <img src={DiscordIcon} alt="Discord" className="w-5 h-5 opacity-70 group-hover:opacity-100 invert" />
                     </a>
                   </div>

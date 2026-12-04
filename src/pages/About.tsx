@@ -32,7 +32,7 @@ function LearningCarousel() {
 
   return (
     <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 flex flex-col md:flex-row">
-      <div className="relative h-[300px] md:h-[420px] md:flex-1 min-w-0 overflow-hidden">
+      <div className="relative h-[260px] sm:h-[320px] md:h-[420px] md:flex-1 min-w-0 overflow-hidden">
         {LEARNING_SLIDES.map((s, i) => (
           <div
             key={i}
@@ -141,20 +141,20 @@ export default function About() {
   return (
     <div className="min-h-screen bg-[#06121f]">
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-[90vh] flex items-end overflow-hidden">
+      <section className="relative min-h-[80vh] sm:min-h-[90vh] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <img src={HeroAboutUs} alt="" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#06121f] via-[#06121f]/50 to-[#06121f]/10" />
         </div>
 
-        <MarginWrapper className="relative z-10 pb-20">
+        <MarginWrapper className="relative z-10 pb-16 sm:pb-20">
           <Reveal direction="up" delay={0.1}>
             <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-5 flex items-center gap-4">
               <span className="w-10 h-[1px] bg-aero-yellow" /> Since 1992
             </p>
           </Reveal>
           <Reveal direction="up" delay={0.2}>
-            <h1 className="font-titillium font-semibold text-6xl md:text-8xl lg:text-9xl text-white leading-none text-glow mb-6">
+            <h1 className="font-titillium font-semibold text-5xl sm:text-6xl md:text-8xl lg:text-9xl text-white leading-none text-glow mb-6">
               ABOUT US
             </h1>
           </Reveal>
@@ -167,7 +167,7 @@ export default function About() {
       </section>
 
       {/* ═══════════════ IMPACT STATS ═══════════════ */}
-      <section className="py-16 border-b border-white/5">
+      <section className="py-12 sm:py-16 border-b border-white/5">
         <MarginWrapper>
           <div className="grid grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden">
             {[
@@ -176,11 +176,11 @@ export default function About() {
               { target: 14, suffix: '',  label: 'Subteams',      color: 'text-aero-light-blue' },
             ].map(({ target, suffix, label, color }, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#06121f] py-10 px-8 text-center group hover:bg-aero-dark-blue transition-colors duration-300">
-                  <div className={`font-titillium font-semibold text-5xl md:text-6xl ${color} mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                <div className="bg-[#06121f] py-7 px-3 sm:py-10 sm:px-8 text-center group hover:bg-aero-dark-blue transition-colors duration-300">
+                  <div className={`font-titillium font-semibold text-4xl sm:text-5xl md:text-6xl ${color} mb-2 sm:mb-3 group-hover:scale-110 transition-transform duration-300`}>
                     <CountUp target={target} suffix={suffix} />
                   </div>
-                  <div className="font-lato text-xs text-white/40 tracking-[0.2em] uppercase">{label}</div>
+                  <div className="font-lato text-[10px] sm:text-xs text-white/40 tracking-[0.15em] sm:tracking-[0.2em] uppercase">{label}</div>
                 </div>
               </Reveal>
             ))}
@@ -191,7 +191,7 @@ export default function About() {
       {/* ═══════════════ OUR STORY ═══════════════ */}
       <Section id="history">
         <MarginWrapper>
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
             <Reveal direction="left" className="lg:w-1/2">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-5 flex items-center gap-4">
                 <span className="w-8 h-[1px] bg-aero-yellow" /> Our History
@@ -214,14 +214,14 @@ export default function About() {
               </div>
             </Reveal>
 
-            <Reveal direction="right" className="lg:w-1/2">
+            <Reveal direction="right" className="lg:w-1/2 w-full">
               <div className="relative">
                 <div className="absolute -inset-1 bg-gradient-to-br from-aero-mid-blue/40 to-aero-light-blue/10 rounded-2xl blur-xl" />
                 <div className="relative rounded-2xl overflow-hidden border border-white/10">
                   <img
                     src={HistoryImg}
                     alt="UBC AeroDesign History"
-                    className="w-full h-[500px] object-cover"
+                    className="w-full h-[320px] sm:h-[420px] lg:h-[500px] object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06121f]/50 to-transparent" />
                 </div>
@@ -258,14 +258,14 @@ export default function About() {
       {/* ═══════════════ TEAM PHOTO ═══════════════ */}
       <section className="relative overflow-hidden">
         <Reveal>
-          <Link to="/team" className="block relative w-full h-[65vh] group overflow-hidden cursor-pointer">
+          <Link to="/team" className="block relative w-full h-[50vh] sm:h-[65vh] group overflow-hidden cursor-pointer">
             <img
               src={TeamPhoto2026}
               alt="2025 Team Photo"
               className="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#06121f] via-transparent to-[#06121f]/40" />
-            <div className="absolute bottom-10 left-0 w-full">
+            <div className="absolute bottom-8 sm:bottom-10 left-0 w-full">
               <MarginWrapper>
                 <p className="font-titillium font-semibold text-2xl md:text-3xl text-white">2026/27 Team</p>
                 <p className="font-lato text-sm text-white/50 mt-1 tracking-widest uppercase">University of British Columbia</p>

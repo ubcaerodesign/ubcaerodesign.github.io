@@ -3,7 +3,6 @@ import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
 import FleetTimeline from './../components/FleetTimeline';
 import { AIRCRAFT_FLEET } from './../data/fleet';
-import AircraftPlaceholder from './../assets/aircraft/placeholder.svg';
 import FlyingPlane from './../assets/images/projects/comps.jpg';
 import MicroClass from './../assets/images/projects/microclass.jpg';
 import RegularClass from './../assets/images/projects/regularclass.JPG';
@@ -42,7 +41,7 @@ function CompetitionCountdown() {
   ];
 
   return (
-    <div className="glass-panel rounded-2xl border border-white/10 px-6 py-6 md:px-8 md:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div className="glass-panel rounded-2xl border border-white/10 px-4 py-5 sm:px-6 sm:py-6 md:px-8 md:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div>
         <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-xs mb-1.5 flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-aero-yellow animate-pulse" />
@@ -60,16 +59,16 @@ function CompetitionCountdown() {
         </p>
       </div>
 
-      <div className="grid grid-cols-5 gap-2 sm:gap-3 lg:shrink-0">
+      <div className="grid grid-cols-5 gap-1.5 sm:gap-3 lg:shrink-0">
         {units.map((unit) => (
           <div
             key={unit.key}
-            className="rounded-xl bg-white/[0.04] border border-white/10 px-2.5 py-3 sm:px-4 text-center min-w-[54px] sm:min-w-[72px]"
+            className="rounded-xl bg-white/[0.04] border border-white/10 px-1.5 py-2.5 sm:px-4 sm:py-3 text-center min-w-0 sm:min-w-[72px]"
           >
-            <div className="font-titillium font-semibold text-2xl sm:text-3xl text-white tabular-nums leading-none">
+            <div className="font-titillium font-semibold text-xl sm:text-3xl text-white tabular-nums leading-none">
               {unit.value}
             </div>
-            <div className="font-lato text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/45 mt-1.5">
+            <div className="font-lato text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-white/45 mt-1.5">
               {unit.label}
             </div>
           </div>
@@ -87,15 +86,15 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-[#06121f]">
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-[90vh] flex items-end overflow-hidden">
+      <section className="relative min-h-[80vh] sm:min-h-[90vh] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <img src={HeroProjects} alt="" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#06121f] via-[#06121f]/50 to-[#06121f]/10" />
           <div className="absolute inset-0 bg-gradient-to-l from-[#06121f]/80 via-transparent to-transparent" />
         </div>
 
-        <MarginWrapper className="relative z-10 pb-20">
-          <div className="flex justify-end mr-6 md:mr-12 lg:mr-24">
+        <MarginWrapper className="relative z-10 pb-16 sm:pb-20">
+          <div className="flex justify-end sm:mr-6 md:mr-12 lg:mr-24">
             <div className="max-w-xl text-right">
               <Reveal direction="up" delay={0.1}>
                 <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-5 flex items-center gap-4 justify-end">
@@ -103,7 +102,7 @@ export default function Projects() {
                 </p>
               </Reveal>
               <Reveal direction="up" delay={0.2}>
-                <h1 className="font-titillium font-semibold text-6xl md:text-8xl lg:text-9xl text-white leading-none text-glow mb-6">
+                <h1 className="font-titillium font-semibold text-5xl sm:text-6xl md:text-8xl lg:text-9xl text-white leading-none text-glow mb-6">
                   AIRCRAFT
                 </h1>
               </Reveal>
@@ -123,18 +122,18 @@ export default function Projects() {
             <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center gap-4">
               <span className="w-8 h-[1px] bg-aero-yellow" /> Annual Challenge
             </p>
-            <h2 className="font-titillium font-semibold text-5xl md:text-6xl text-white leading-tight">
+            <h2 className="font-titillium font-semibold text-4xl sm:text-5xl md:text-6xl text-white leading-tight">
               OUR COMPETITION
             </h2>
           </Reveal>
 
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
-            <Reveal direction="left" className="lg:w-1/2">
+            <Reveal direction="left" className="lg:w-1/2 w-full">
               <div className="relative rounded-2xl overflow-hidden group">
                 <img
                   src={FlyingPlane}
                   alt="Advanced Class plane in flight"
-                  className="w-full h-[420px] object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[300px] sm:h-[380px] lg:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06121f]/50 to-transparent" />
               </div>
@@ -143,13 +142,13 @@ export default function Projects() {
             <div className="lg:w-1/2 flex flex-col">
               <Reveal delay={0.1}>
                 <div className="flex gap-0 mb-10">
-                  <div className="flex-1 pr-8">
-                    <div className="font-titillium font-semibold text-6xl text-aero-yellow mb-2">20+</div>
+                  <div className="flex-1 pr-6 sm:pr-8">
+                    <div className="font-titillium font-semibold text-5xl sm:text-6xl text-aero-yellow mb-2">20+</div>
                     <div className="font-lato text-xs text-white/45 tracking-[0.2em] uppercase">Top Placements</div>
                   </div>
                   <div className="w-px bg-white/10 shrink-0" />
-                  <div className="flex-1 pl-8">
-                    <div className="font-titillium font-semibold text-6xl text-white mb-2">40+</div>
+                  <div className="flex-1 pl-6 sm:pl-8">
+                    <div className="font-titillium font-semibold text-5xl sm:text-6xl text-white mb-2">40+</div>
                     <div className="font-lato text-xs text-white/45 tracking-[0.2em] uppercase">International Teams</div>
                   </div>
                 </div>

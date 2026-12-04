@@ -117,7 +117,7 @@ const FAQS = [
     a: 'Yes! Subteams often hope to recruit first years every recruiting season. We acknowledge that first years generally do not have as much technical prowess as upper years.',
   },
   {
-    q: 'Do I have to be an aircraft or aerospace enthustiast?',
+    q: 'Do I have to be an aircraft or aerospace enthusiast?',
     a: 'While a passion for aircraft and aerospace is not mandatory, it would certainly be advantageous. Our team comprises individuals who have become part of UBC AeroDesign because it resonates with their enthusiasm for aviation and aerospace. Conversely, some members have joined to develop and apply engineering skills and tools.',
   },
 ];
@@ -188,7 +188,7 @@ export default function Recruitment() {
   return (
     <div className="min-h-screen bg-[#06121f]">
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-[70vh] flex flex-col items-center justify-end overflow-hidden pb-20">
+      <section className="relative min-h-[70vh] flex flex-col items-center justify-end overflow-hidden pb-16 sm:pb-20">
         <div className="absolute inset-0">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-30"
@@ -226,20 +226,20 @@ export default function Recruitment() {
                 </p>
               </Reveal>
               <Reveal direction="up" delay={0.4}>
-                <div className="flex flex-wrap justify-center gap-5">
+                <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
                   <Button
                     destination={track.formUrl}
                     target="_blank"
                     value="Apply Now"
                     variant="yellow"
-                    className="text-lg px-12 py-4"
+                    className="text-base sm:text-lg px-9 sm:px-12 py-3.5 sm:py-4"
                   />
                   <Button
                     destination={DISCORD_URL}
                     target="_blank"
                     value="Join Discord"
                     variant="outline"
-                    className="text-lg px-12 py-4"
+                    className="text-base sm:text-lg px-9 sm:px-12 py-3.5 sm:py-4"
                   />
                 </div>
               </Reveal>
@@ -264,13 +264,13 @@ export default function Recruitment() {
                 )}
               </Reveal>
               <Reveal direction="up" delay={0.4}>
-                <div className="flex flex-wrap justify-center gap-5">
+                <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
                   <Button
                     destination={DISCORD_URL}
                     target="_blank"
                     value="Join Discord"
                     variant="outline"
-                    className="text-lg px-12 py-4"
+                    className="text-base sm:text-lg px-9 sm:px-12 py-3.5 sm:py-4"
                   />
                 </div>
               </Reveal>
@@ -282,7 +282,7 @@ export default function Recruitment() {
       {/* ═══════════════ WHY AERODESIGN ═══════════════ */}
       <Section id="why-aerodesign" className="bg-[#030a11]">
         <MarginWrapper>
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
             <Reveal direction="left" className="lg:w-1/2">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center gap-4">
                 <span className="w-8 h-[1px] bg-aero-yellow" /> Why AeroDesign
@@ -298,7 +298,7 @@ export default function Recruitment() {
               </p>
             </Reveal>
 
-            <Reveal direction="right" className="lg:w-1/2">
+            <Reveal direction="right" className="lg:w-1/2 w-full">
               <div className="relative group">
                 <div className="absolute -inset-4 bg-gradient-to-r from-aero-mid-blue to-aero-light-blue rounded-2xl opacity-20 blur-xl group-hover:opacity-40 transition duration-500"></div>
                 <img
@@ -377,7 +377,7 @@ export default function Recruitment() {
               <div className="max-w-4xl mx-auto">
                 {TIMELINE.map((item, index) => (
                   <Reveal key={index} delay={Math.min(index, 6) * 0.05} direction="up">
-                    <div className="group grid grid-cols-[6rem_auto_1fr] md:grid-cols-[11rem_auto_1fr] gap-x-4 md:gap-x-10">
+                    <div className="group grid grid-cols-[5.5rem_auto_1fr] sm:grid-cols-[6rem_auto_1fr] md:grid-cols-[11rem_auto_1fr] gap-x-3 sm:gap-x-4 md:gap-x-10">
                       {/* Date */}
                       <div className="py-5 text-right">
                         <p className="font-titillium font-semibold text-sm md:text-base text-white/85 leading-snug">
@@ -428,7 +428,7 @@ export default function Recruitment() {
       {/* ═══════════════ FAQ ═══════════════ */}
       <Section id="faq">
         <MarginWrapper>
-          <Reveal className="mb-16 text-center">
+          <Reveal className="mb-12 sm:mb-16 text-center">
             <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center justify-center gap-4">
               <span className="w-8 h-[1px] bg-aero-yellow" /> Common Questions <span className="w-8 h-[1px] bg-aero-yellow" />
             </p>
@@ -437,7 +437,7 @@ export default function Recruitment() {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {FAQS.map((faq, index) => (
               <Reveal key={index} delay={Math.min(index, 5) * 0.08} direction="up" className="h-full">
                 <div className="glass-panel rounded-xl p-6 md:p-8 border border-white/5 hover:border-white/15 transition-colors duration-300 h-full flex flex-col">
@@ -459,27 +459,27 @@ export default function Recruitment() {
         <Section id="apply" className="bg-[#030a11]">
           <MarginWrapper>
             <Reveal direction="up">
-              <div className="glass-panel rounded-2xl border border-white/10 px-8 py-14 md:px-16 md:py-16 text-center max-w-4xl mx-auto">
+              <div className="glass-panel rounded-2xl border border-white/10 px-6 py-12 sm:px-8 sm:py-14 md:px-16 md:py-16 text-center max-w-4xl mx-auto">
                 <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white leading-tight mb-4 text-glow">
                   READY TO TAKE FLIGHT?
                 </h2>
                 <p className="font-lato text-white/55 text-lg leading-relaxed max-w-xl mx-auto mb-10">
                   {track.label} applications close {track.deadline} at {track.deadlineTime}. Offers go out on a rolling basis, so the earlier you apply, the better your odds.
                 </p>
-                <div className="flex flex-wrap justify-center gap-5">
+                <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
                   <Button
                     destination={track.formUrl}
                     target="_blank"
                     value="Apply Now"
                     variant="yellow"
-                    className="text-lg px-12 py-4"
+                    className="text-base sm:text-lg px-9 sm:px-12 py-3.5 sm:py-4"
                   />
                   <Button
                     destination={DISCORD_URL}
                     target="_blank"
                     value="Ask A Question"
                     variant="outline"
-                    className="text-lg px-12 py-4"
+                    className="text-base sm:text-lg px-9 sm:px-12 py-3.5 sm:py-4"
                   />
                 </div>
               </div>
