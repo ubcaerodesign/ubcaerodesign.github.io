@@ -31,8 +31,8 @@ function LearningCarousel() {
   const slide = LEARNING_SLIDES[current];
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden border border-white/10">
-      <div className="relative h-[300px] md:h-[420px]">
+    <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 flex flex-col md:flex-row">
+      <div className="relative h-[300px] md:h-[420px] md:flex-1 min-w-0 overflow-hidden">
         {LEARNING_SLIDES.map((s, i) => (
           <div
             key={i}
@@ -55,7 +55,7 @@ function LearningCarousel() {
           type="button"
           onClick={prev}
           aria-label="Previous"
-          className="cursor-pointer absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
+          className="cursor-pointer absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white hover:bg-black/70 transition-colors"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="15 18 9 12 15 6" />
@@ -67,7 +67,7 @@ function LearningCarousel() {
           type="button"
           onClick={next}
           aria-label="Next"
-          className="cursor-pointer absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
+          className="cursor-pointer absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white hover:bg-black/70 transition-colors"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="9 18 15 12 9 6" />
@@ -75,7 +75,7 @@ function LearningCarousel() {
         </button>
 
         {/* Dot indicators */}
-        <div className="absolute bottom-4 left-1/2 md:left-[calc(50%-9rem)] -translate-x-1/2 z-20 flex gap-1.5">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
           {LEARNING_SLIDES.map((_, i) => (
             <button
               key={i}
@@ -92,7 +92,7 @@ function LearningCarousel() {
       </div>
 
       {/* Info panel */}
-      <div className="md:absolute md:right-0 md:top-0 md:h-full md:w-72 lg:w-80 bg-aero-mid-blue/90 backdrop-blur-sm z-20 flex flex-col justify-center px-6 py-8 md:px-8 md:py-10">
+      <div className="w-full md:w-72 lg:w-80 shrink-0 bg-aero-mid-blue/90 backdrop-blur-sm flex flex-col justify-center px-6 py-8 md:px-8 md:py-10 border-t md:border-t-0 md:border-l border-white/10">
         <p className="font-lato text-aero-yellow text-xs tracking-widest uppercase mb-3">Beyond Competition</p>
         <h3 className="font-titillium font-semibold text-xl text-white tracking-wide mb-4 leading-snug">{slide.title}</h3>
         <p className="font-lato text-white/65 text-sm leading-relaxed">{slide.description}</p>

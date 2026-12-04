@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { DISCORD_URL } from './../data/recruitment';
 import WhiteLogo from './../assets/images/logos/UBC AeroDesign 2023 Logo_White Horizontal.svg';
 import InstagramIcon from './../assets/icons/Instagram.svg';
 import FacebookIcon from './../assets/icons/Facebook.svg';
@@ -69,7 +70,7 @@ export default function Footer() {
               <a href="https://ca.linkedin.com/company/ubc-aerodesign" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                 <img src={LinkedinIcon} alt="LinkedIn" className="w-4 h-4 opacity-70 group-hover:opacity-100 invert" />
               </a>
-              <a href="https://discord.gg/xHN3UyRyVh" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                 <img src={DiscordIcon} alt="Discord" className="w-4 h-4 opacity-70 group-hover:opacity-100 invert" />
               </a>
             </div>

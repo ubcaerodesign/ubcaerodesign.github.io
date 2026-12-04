@@ -3,55 +3,17 @@ import { Link, useSearchParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
+import {
+  ALL_CLOSED,
+  DISCORD_URL,
+  NEXT_CYCLE,
+  TRACK_ORDER,
+  TRACKS,
+  type Track,
+  type TrackConfig,
+} from './../data/recruitment';
 import WhyAero from './../assets/images/team/whyaero.jpg';
 import AboutCTA from './../assets/images/backgrounds/About CTA.jpeg';
-
-/* ══════════════════════════════════════════════════════════════════════════
-   RECRUITMENT CONFIG — update this block at the start of every cycle.
-   Everything below the config reads from these values, so the page only
-   needs to be edited here.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-type Track = 'technical' | 'marketing';
-
-interface TrackConfig {
-  /** Label on the Technical / Marketing toggle. */
-  label: string;
-  /** Flip to false between cycles to switch this track back to "applications closed". */
-  open: boolean;
-  /** While closed, show the upcoming open date/time instead of "next cycle". */
-  showOpenDateTime: boolean;
-  openDate: string;
-  openTime: string;
-  /** The application form for the current cycle. */
-  formUrl: string;
-  /** Shown in the hero and closing CTA while applications are open. */
-  deadline: string;
-  deadlineTime: string;
-}
-
-const TRACKS: Record<Track, TrackConfig> = {
-  technical: {
-    label: 'Technical',
-    open: false,
-    showOpenDateTime: false,
-    openDate: 'August 26',
-    openTime: '8:00 PM PDT',
-    formUrl: 'https://forms.gle/-',
-    deadline: 'September 14',
-    deadlineTime: '11:59 PM PDT',
-  },
-  marketing: {
-    label: 'Marketing',
-    open: false,
-    showOpenDateTime: false,
-    openDate: 'September 12',
-    openTime: '3:00 PM PDT',
-    formUrl: 'https://forms.gle/-',
-    deadline: 'September 23',
-    deadlineTime: '11:59 PM PDT',
-  },
-};
 
 /** Covers both tracks, in chronological order. */
 const TIMELINE = [
@@ -107,15 +69,6 @@ const TIMELINE = [
     desc: 'Last call for marketing. Offers are released on a rolling basis, so earlier applications have the better odds.',
   },
 ];
-
-const TRACK_ORDER: Track[] = ['technical', 'marketing'];
-
-const ALL_CLOSED = TRACK_ORDER.every((key) => !TRACKS[key].open && !TRACKS[key].showOpenDateTime);
-
-/** Shown in the hero while applications are closed. */
-const NEXT_CYCLE = 'August 2027';
-
-const DISCORD_URL = 'https://discord.gg/tW7RZ6atTS';
 
 const processSteps = (track: TrackConfig) => [
   {
@@ -484,10 +437,10 @@ export default function Recruitment() {
             </h2>
           </Reveal>
 
-          <div className="max-w-3xl mx-auto space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FAQS.map((faq, index) => (
-              <Reveal key={index} delay={index * 0.1} direction="up">
-                <div className="glass-panel rounded-xl p-6 md:p-8 border border-white/5">
+              <Reveal key={index} delay={Math.min(index, 5) * 0.08} direction="up" className="h-full">
+                <div className="glass-panel rounded-xl p-6 md:p-8 border border-white/5 hover:border-white/15 transition-colors duration-300 h-full flex flex-col">
                   <h3 className="font-titillium font-semibold text-xl text-white mb-3">
                     {faq.q}
                   </h3>

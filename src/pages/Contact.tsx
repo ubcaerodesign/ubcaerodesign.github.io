@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
+import { DISCORD_URL } from './../data/recruitment';
 import InstagramIcon from './../assets/icons/Instagram.svg';
 import FacebookIcon from './../assets/icons/Facebook.svg';
 import LinkedinIcon from './../assets/icons/Linkedin.svg';
@@ -137,7 +138,7 @@ export default function Contact() {
                     <a href="https://ca.linkedin.com/company/ubc-aerodesign" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                       <img src={LinkedinIcon} alt="LinkedIn" className="w-5 h-5 opacity-70 group-hover:opacity-100 invert" />
                     </a>
-                    <a href="https://discord.gg/xHN3UyRyVh" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
+                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-all duration-300 group">
                       <img src={DiscordIcon} alt="Discord" className="w-5 h-5 opacity-70 group-hover:opacity-100 invert" />
                     </a>
                   </div>

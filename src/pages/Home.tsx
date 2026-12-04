@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import clsx from 'clsx';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
+import { DISCORD_URL, IS_RECRUITMENT_OPEN } from './../data/recruitment';
 import Banner from './../assets/images/backgrounds/UBC AeroDesign Homepage Banner.jpg';
 import HomepageCTA from './../assets/images/backgrounds/Homepage CTA.jpg';
 import TeamImage from './../assets/images/team/UBC AeroDesign 2025 Competition Team.jpg';
@@ -317,15 +319,20 @@ export default function Home() {
                 <p className="font-titillium font-semibold text-white/40 tracking-[0.25em] uppercase text-xs mb-8 text-center">
                     Our Partners
                 </p>
-                <div className="overflow-hidden">
-                    <div className="animate-marquee flex items-center gap-16" style={{ width: 'max-content' }}>
+                <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                    <div className="animate-marquee flex items-center gap-10 md:gap-14" style={{ width: 'max-content' }}>
                         {[...SPONSOR_LOGOS, ...SPONSOR_LOGOS].map((logo, i) => (
-                            <img
+                            <Link
                                 key={i}
-                                src={logo.src}
-                                alt={logo.alt}
-                                className="h-10 object-contain opacity-70 hover:opacity-100 transition-opacity shrink-0 logo-white-outline"
-                            />
+                                to="/sponsor"
+                                className="group px-4 py-2 rounded-xl border border-transparent hover:border-white/20 hover:bg-white/5 transition-all duration-300 shrink-0 flex items-center justify-center"
+                            >
+                                <img
+                                    src={logo.src}
+                                    alt={logo.alt}
+                                    className="h-12 md:h-14 object-contain opacity-100 transition-transform duration-300 group-hover:scale-110 logo-white-outline"
+                                />
+                            </Link>
                         ))}
                     </div>
                 </div>
@@ -343,7 +350,14 @@ export default function Home() {
                 <div className="relative z-10 text-center px-6">
                     <Reveal direction="up">
                         <h2 className="font-titillium font-semibold text-5xl md:text-7xl text-white mb-8 text-glow">READY TO TAKE FLIGHT?</h2>
-                        <Button destination="/recruitment" value="APPLY" variant="yellow" className="text-lg px-12 py-4" />
+                        <div className="flex flex-wrap justify-center gap-5">
+                            {IS_RECRUITMENT_OPEN ? (
+                                <Button destination="/recruitment" value="APPLY" variant="yellow" className="text-lg px-12 py-4" />
+                            ) : (
+                                <Button destination={DISCORD_URL} target="_blank" value="JOIN DISCORD" variant="yellow" className="text-lg px-12 py-4" />
+                            )}
+                            <Button destination="/sponsor" value="SPONSOR US" variant="outline" className="text-lg px-12 py-4" />
+                        </div>
                     </Reveal>
                 </div>
             </section>

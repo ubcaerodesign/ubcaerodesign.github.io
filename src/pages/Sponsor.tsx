@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
+import HeroSponsorBg from './../assets/images/projects/25 Adv Plane in Flight.jpg';
 import SponsorPhoto1 from './../assets/images/sponsors/sponsorphoto1.JPG';
 import SponsorPhoto2 from './../assets/images/sponsors/sponsorphoto2.jpg';
 import SponsorMECH from './../assets/images/sponsors/68c837abdd537cbd43f4bec1_MECH.png';
@@ -35,6 +36,13 @@ const SPONSOR_LOGOS = [
   { src: SponsorAnsys, alt: "Ansys" },
 ];
 
+const HERO_HIGHLIGHTS = [
+  { value: '30+', label: 'Years Active' },
+  { value: '20+', label: 'Top Placements' },
+  { value: '40+', label: 'Global Teams' },
+  { value: '14', label: 'Subteams' },
+];
+
 export default function Sponsor() {
 
   useEffect(() => {
@@ -45,27 +53,113 @@ export default function Sponsor() {
     <div className="min-h-screen bg-[#06121f]">
 
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative pt-40 pb-24 lg:pt-52 lg:pb-32 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-aero-mid-blue/10 blur-[150px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-aero-yellow/5 blur-[120px] rounded-full pointer-events-none" />
+      <section className="relative min-h-[85vh] flex items-center pt-36 pb-20 lg:pt-44 lg:pb-24 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={HeroSponsorBg}
+            alt=""
+            className="w-full h-full object-cover object-center opacity-35 scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#06121f]/85 via-[#06121f]/65 to-[#06121f]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#06121f]/90 via-[#06121f]/55 to-transparent" />
+        </div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-aero-mid-blue/15 blur-[150px] rounded-full pointer-events-none" />
 
         <MarginWrapper className="relative z-10">
-          <div className="max-w-4xl">
-            <Reveal direction="up" delay={0.1}>
-              <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-6 flex items-center gap-4">
-                <span className="w-12 h-[1px] bg-aero-yellow" /> Partner With Us
-              </p>
-            </Reveal>
-            <Reveal direction="up" delay={0.2}>
-              <h1 className="font-titillium font-semibold text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-8 text-glow">
-                BECOME A<br />SPONSOR
-              </h1>
-            </Reveal>
-            <Reveal direction="up" delay={0.3}>
-              <p className="font-lato text-xl text-white/60 leading-relaxed max-w-2xl border-l-4 border-aero-yellow pl-6">
-                Help us push the boundaries of student-led aerospace engineering. Your support fuels innovation, education, and competition excellence.
-              </p>
-            </Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            <div className="lg:col-span-7">
+              <Reveal direction="up" delay={0.1}>
+                <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-6 flex items-center gap-4">
+                  <span className="w-12 h-[1px] bg-aero-yellow" /> Partner With Us
+                </p>
+              </Reveal>
+              <Reveal direction="up" delay={0.2}>
+                <h1 className="font-titillium font-semibold text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-8 text-glow">
+                  BECOME A<br />SPONSOR
+                </h1>
+              </Reveal>
+              <Reveal direction="up" delay={0.3}>
+                <p className="font-lato text-xl text-white/70 leading-relaxed max-w-2xl border-l-4 border-aero-yellow pl-6 mb-10">
+                  Help us push the boundaries of student-led aerospace engineering. Your support fuels hands-on aircraft manufacturing, autonomous avionics, and international competition excellence.
+                </p>
+              </Reveal>
+              <Reveal direction="up" delay={0.4}>
+                <div className="flex flex-wrap gap-5">
+                  <Button
+                    destination="/sponsorship-package.pdf"
+                    target="_blank"
+                    value="View Sponsorship Package"
+                    variant="yellow"
+                  />
+                  <Button
+                    destination="#sponsorship-package"
+                    value="Contact & Tiers"
+                    variant="outline"
+                  />
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-5">
+              <Reveal direction="right" delay={0.25}>
+                <div className="relative">
+                  <div className="absolute -inset-1 bg-gradient-to-br from-aero-mid-blue/35 to-white/10 rounded-2xl blur-xl pointer-events-none" />
+                  <div className="relative glass-panel rounded-2xl border border-white/15 p-7 md:p-9 shadow-2xl">
+                    <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-xs mb-5 flex items-center gap-3">
+                      <span className="w-6 h-[1px] bg-aero-yellow" /> Sponsorship Impact
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-3 mb-6 pb-6 border-b border-white/10">
+                      {HERO_HIGHLIGHTS.map((item) => (
+                        <div
+                          key={item.label}
+                          className="rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3.5"
+                        >
+                          <div className="font-titillium font-semibold text-2xl md:text-3xl text-white leading-none">
+                            {item.value}
+                          </div>
+                          <div className="font-lato text-[11px] tracking-[0.15em] uppercase text-white/50 mt-1.5">
+                            {item.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <ul className="space-y-3 font-lato text-sm text-white/70 mb-6">
+                      <li className="flex items-start gap-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-aero-yellow mt-2 shrink-0" />
+                        <span>Brand visibility on competition aircraft, apparel, and digital channels</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-aero-light-blue mt-2 shrink-0" />
+                        <span>Direct connections with driven UBC engineering and software students</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-aero-yellow mt-2 shrink-0" />
+                        <span>Empowering hands-on STEM workshops, flight testing, and community outreach</span>
+                      </li>
+                    </ul>
+
+                    <a
+                      href="mailto:sponsor@ubcaerodesign.com"
+                      className="group flex items-center justify-between gap-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 hover:bg-white/10 px-4 py-3 transition-all duration-300"
+                    >
+                      <div>
+                        <p className="font-lato text-[10px] tracking-[0.18em] uppercase text-white/45">
+                          Sponsorship Inquiries
+                        </p>
+                        <p className="font-titillium font-semibold text-sm text-white">
+                          sponsor@ubcaerodesign.com
+                        </p>
+                      </div>
+                      <span className="font-titillium text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all">
+                        →
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </MarginWrapper>
       </section>
@@ -162,7 +256,7 @@ export default function Sponsor() {
       <Section>
         <MarginWrapper>
           <Reveal>
-            <div className="text-center mb-16">
+            <div className="text-center mb-14">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4">Our Partners</p>
               <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white">
                 2025-2026 CURRENT SPONSORS
@@ -171,16 +265,16 @@ export default function Sponsor() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
               {SPONSOR_LOGOS.map((logo, i) => (
                 <div
                   key={i}
-                  className="glass-panel rounded-xl p-6 flex items-center justify-center border border-white/5 hover:border-white/20 hover:bg-white/5 transition-all duration-300 group aspect-[3/2]"
+                  className="glass-panel rounded-xl p-3 md:p-4 flex items-center justify-center border border-white/10 hover:border-white/35 hover:bg-aero-dark-blue/80 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,53,101,0.45)] transition-all duration-300 group aspect-[16/10]"
                 >
                   <img
                     src={logo.src}
                     alt={logo.alt}
-                    className="max-h-12 max-w-full object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300 logo-white-outline"
+                    className="max-h-16 md:max-h-20 max-w-[90%] object-contain opacity-100 transition-transform duration-300 group-hover:scale-110 logo-white-outline"
                   />
                 </div>
               ))}
@@ -192,7 +286,7 @@ export default function Sponsor() {
       <SectionDivider />
 
       {/* ═══════════════ SPONSORSHIP PACKAGE ═══════════════ */}
-      <Section>
+      <Section id="sponsorship-package">
         <MarginWrapper>
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
 
