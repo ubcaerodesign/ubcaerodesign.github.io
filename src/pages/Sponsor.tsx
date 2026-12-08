@@ -319,7 +319,7 @@ export default function Sponsor() {
             <div className="text-center mb-12 sm:mb-14">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4">Our Partners</p>
               <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white">
-                2025-2026 CURRENT SPONSORS
+                2026-2027 CURRENT SPONSORS
               </h2>
             </div>
           </Reveal>
