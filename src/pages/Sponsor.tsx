@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import clsx from 'clsx';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
-import { SPONSOR_LOGOS, type SponsorTierKey } from './../data/sponsors';
+import { SPONSOR_LOGOS } from './../data/sponsors';
 import HeroSponsorBg from './../assets/images/projects/25 Adv Plane in Flight.jpg';
 import SponsorPhoto1 from './../assets/images/sponsors/sponsorphoto1.JPG';
 import SponsorPhoto2 from './../assets/images/sponsors/sponsorphoto2.jpg';
@@ -63,51 +63,6 @@ const SPONSOR_TIERS: SponsorTier[] = [
     featured: true,
   },
 ];
-
-const TIER_CARD_STYLES: Record<SponsorTierKey, { label: string; border: string; badge: string }> = {
-  title: {
-    label: 'Title',
-    border:
-      'border-white/50 hover:border-white shadow-[0_0_24px_rgba(255,255,255,0.12)] hover:shadow-[0_14px_34px_rgba(255,255,255,0.22)]',
-    badge:
-      'text-aero-navy bg-aero-yellow border-aero-yellow shadow-[0_0_14px_rgba(255,255,255,0.45)] group-hover:shadow-[0_0_20px_rgba(255,255,255,0.75)]',
-  },
-  platinum: {
-    label: 'Platinum',
-    border:
-      'border-sky-300/45 hover:border-sky-200/80 shadow-[0_0_20px_rgba(125,211,252,0.1)] hover:shadow-[0_14px_32px_rgba(125,211,252,0.22)]',
-    badge:
-      'text-sky-100 bg-sky-300/20 border-sky-200/50 shadow-[0_0_14px_rgba(125,211,252,0.3)] group-hover:shadow-[0_0_20px_rgba(125,211,252,0.55)] [text-shadow:0_0_8px_rgba(125,211,252,0.55)]',
-  },
-  gold: {
-    label: 'Gold',
-    border:
-      'border-amber-400/45 hover:border-amber-300/80 shadow-[0_0_20px_rgba(251,191,36,0.1)] hover:shadow-[0_14px_32px_rgba(251,191,36,0.22)]',
-    badge:
-      'text-amber-200 bg-amber-400/20 border-amber-400/50 shadow-[0_0_14px_rgba(251,191,36,0.3)] group-hover:shadow-[0_0_20px_rgba(251,191,36,0.55)] [text-shadow:0_0_8px_rgba(251,191,36,0.55)]',
-  },
-  silver: {
-    label: 'Silver',
-    border:
-      'border-slate-300/40 hover:border-slate-200/75 shadow-[0_0_18px_rgba(203,213,225,0.08)] hover:shadow-[0_14px_32px_rgba(203,213,225,0.2)]',
-    badge:
-      'text-slate-100 bg-slate-400/20 border-slate-300/50 shadow-[0_0_14px_rgba(226,232,240,0.25)] group-hover:shadow-[0_0_20px_rgba(226,232,240,0.45)] [text-shadow:0_0_8px_rgba(226,232,240,0.5)]',
-  },
-  bronze: {
-    label: 'Bronze',
-    border:
-      'border-amber-600/45 hover:border-amber-500/80 shadow-[0_0_18px_rgba(217,119,6,0.1)] hover:shadow-[0_14px_32px_rgba(217,119,6,0.22)]',
-    badge:
-      'text-amber-200 bg-amber-800/35 border-amber-600/55 shadow-[0_0_14px_rgba(217,119,6,0.3)] group-hover:shadow-[0_0_20px_rgba(217,119,6,0.55)] [text-shadow:0_0_8px_rgba(217,119,6,0.5)]',
-  },
-  contributor: {
-    label: 'Contributor',
-    border:
-      'border-aero-light-blue/25 hover:border-aero-light-blue/55 hover:shadow-[0_14px_32px_rgba(0,53,101,0.45)]',
-    badge:
-      'text-aero-light-blue bg-aero-mid-blue/40 border-aero-light-blue/35 shadow-[0_0_12px_rgba(201,214,234,0.2)] group-hover:shadow-[0_0_18px_rgba(201,214,234,0.4)] [text-shadow:0_0_8px_rgba(201,214,234,0.35)]',
-  },
-};
 
 const TIER_BENEFITS: { label: string; tiers: Record<TierKey, boolean> }[] = [
   {
@@ -372,32 +327,15 @@ export default function Sponsor() {
           <Reveal delay={0.1}>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
               {SPONSOR_LOGOS.map((logo) => {
-                const tierStyle = logo.tier ? TIER_CARD_STYLES[logo.tier] : undefined;
-
-                const cardClasses = clsx(
-                  'relative glass-panel rounded-xl px-3 pt-8 pb-3 md:px-4 md:pt-9 md:pb-4 flex items-center justify-center border hover:bg-aero-dark-blue/80 hover:-translate-y-1 transition-all duration-300 group aspect-[16/10]',
-                  tierStyle
-                    ? tierStyle.border
-                    : 'border-white/10 hover:border-white/35 hover:shadow-[0_14px_32px_rgba(0,53,101,0.45)]'
-                );
-
-                const badgeNode = tierStyle && (
-                  <span
-                    className={clsx(
-                      'absolute top-2.5 left-2.5 font-titillium font-semibold text-[9px] md:text-[10px] leading-none tracking-[0.14em] uppercase px-2 py-1 rounded-full border transition-shadow duration-300',
-                      tierStyle.badge
-                    )}
-                  >
-                    {tierStyle.label}
-                  </span>
-                );
+                const cardClasses =
+                  'relative glass-panel rounded-xl p-3 md:p-4 flex items-center justify-center border border-white/10 hover:border-white/35 hover:bg-aero-dark-blue/80 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,53,101,0.45)] transition-all duration-300 group aspect-[16/10]';
 
                 const imgNode = (
                   <img
                     src={logo.src}
                     alt={logo.alt}
                     className={clsx(
-                      'max-h-12 sm:max-h-14 md:max-h-16 max-w-[88%] object-contain opacity-100 transition-transform duration-300 group-hover:scale-110',
+                      'max-h-16 md:max-h-20 max-w-[90%] object-contain opacity-100 transition-transform duration-300 group-hover:scale-110',
                       logo.isJpg ? 'rounded-md' : 'logo-white-outline'
                     )}
                   />
@@ -414,7 +352,6 @@ export default function Sponsor() {
                       title={logo.alt}
                       className={cardClasses}
                     >
-                      {badgeNode}
                       {imgNode}
                       <span
                         aria-hidden="true"
@@ -428,7 +365,6 @@ export default function Sponsor() {
 
                 return (
                   <div key={logo.alt} title={logo.alt} className={cardClasses}>
-                    {badgeNode}
                     {imgNode}
                   </div>
                 );
