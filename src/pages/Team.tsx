@@ -230,8 +230,8 @@ const SHOW_PHOTOS = true;
 const MemberCard = ({ member, isDirector = false }: { member: Member; isDirector?: boolean }) => {
   const isDirectorTier = isDirector || member.role === 'Director';
   const isLeadTier = !isDirectorTier && member.role === 'Lead';
-  const isBoss = isDirectorTier || isLeadTier;
-  const tierClass = isDirectorTier ? 'boss-glow-director' : 'boss-glow-lead';
+  const isBoss = isDirectorTier;
+  const tierClass = 'boss-glow-director';
 
   const cardBody = (
     <div
@@ -239,7 +239,9 @@ const MemberCard = ({ member, isDirector = false }: { member: Member; isDirector
         'relative flex items-center gap-4 p-3 sm:p-4 rounded-xl transition-all duration-300',
         isBoss
           ? `boss-glow-card ${tierClass} hover:bg-[#0d2238]/95`
-          : 'hover:bg-white/5 border border-transparent hover:border-white/10'
+          : isLeadTier
+            ? 'bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20'
+            : 'hover:bg-white/5 border border-transparent hover:border-white/10'
       )}
     >
       {SHOW_PHOTOS && (

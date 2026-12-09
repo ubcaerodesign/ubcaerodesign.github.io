@@ -65,7 +65,7 @@ section[id] {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* ─── Leadership Rotating Radiant Glow ─── */
+/* ─── Tiered Rotating Radiant Glow (Leadership & Sponsors) ─── */
 @property --glow-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -81,63 +81,161 @@ section[id] {
   }
 }
 
-.boss-glow-lead {
-  --boss-glow-gradient: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg,
-    rgba(201, 214, 234, 0.55) 45deg,
-    rgba(255, 255, 255, 0.8) 75deg,
-    rgba(125, 211, 252, 0.45) 110deg,
-    transparent 165deg,
-    transparent 210deg,
-    rgba(201, 214, 234, 0.35) 265deg,
-    rgba(125, 211, 252, 0.25) 300deg,
-    transparent 350deg
-  );
-  --boss-aura-opacity: 0.25;
-  --boss-aura-hover-opacity: 0.45;
-  --boss-border-width: 1px;
-  --boss-spin-duration: 9s;
-}
-
 .boss-glow-director {
   --boss-glow-gradient: conic-gradient(
     from var(--glow-angle),
     transparent 0deg,
-    rgba(186, 230, 253, 0.7) 40deg,
-    rgba(255, 255, 255, 0.95) 75deg,
-    rgba(125, 211, 252, 0.65) 115deg,
+    rgba(186, 230, 253, 0.42) 40deg,
+    rgba(255, 255, 255, 0.6) 75deg,
+    rgba(125, 211, 252, 0.38) 115deg,
     transparent 170deg,
     transparent 195deg,
-    rgba(201, 214, 234, 0.55) 245deg,
-    rgba(255, 255, 255, 0.75) 280deg,
-    rgba(125, 211, 252, 0.45) 315deg,
+    rgba(201, 214, 234, 0.32) 245deg,
+    rgba(255, 255, 255, 0.45) 280deg,
+    rgba(125, 211, 252, 0.28) 315deg,
     transparent 355deg
   );
-  --boss-aura-opacity: 0.38;
-  --boss-aura-hover-opacity: 0.6;
-  --boss-border-width: 1.5px;
-  --boss-spin-duration: 7.5s;
+  --boss-aura-opacity: 0.2;
+  --boss-aura-hover-opacity: 0.38;
+  --boss-border-width: 1px;
+  --boss-spin-duration: 9.5s;
 }
 
 .boss-glow-captain {
   --boss-glow-gradient: conic-gradient(
     from var(--glow-angle),
     transparent 0deg,
-    rgba(251, 191, 36, 0.75) 40deg,
-    rgba(255, 255, 255, 0.95) 80deg,
-    rgba(201, 214, 234, 0.65) 120deg,
+    rgba(251, 191, 36, 0.48) 40deg,
+    rgba(255, 255, 255, 0.65) 80deg,
+    rgba(201, 214, 234, 0.4) 120deg,
     transparent 175deg,
     transparent 195deg,
-    rgba(251, 191, 36, 0.6) 245deg,
-    rgba(255, 255, 255, 0.85) 280deg,
-    rgba(251, 191, 36, 0.45) 315deg,
+    rgba(251, 191, 36, 0.38) 245deg,
+    rgba(255, 255, 255, 0.55) 280deg,
+    rgba(251, 191, 36, 0.28) 315deg,
     transparent 355deg
   );
-  --boss-aura-opacity: 0.42;
-  --boss-aura-hover-opacity: 0.65;
+  --boss-aura-opacity: 0.24;
+  --boss-aura-hover-opacity: 0.42;
+  --boss-border-width: 1.25px;
+  --boss-spin-duration: 8.5s;
+}
+
+.sponsor-glow-title {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(255, 255, 255, 0.98) 40deg,
+    rgba(186, 230, 253, 0.8) 80deg,
+    rgba(251, 191, 36, 0.55) 115deg,
+    transparent 170deg,
+    transparent 195deg,
+    rgba(255, 255, 255, 0.85) 245deg,
+    rgba(201, 214, 234, 0.7) 285deg,
+    rgba(255, 255, 255, 0.5) 320deg,
+    transparent 355deg
+  );
+  --boss-aura-opacity: 0.45;
+  --boss-aura-hover-opacity: 0.72;
+  --boss-border-width: 1.75px;
+  --boss-spin-duration: 6s;
+}
+
+.sponsor-glow-platinum {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(125, 211, 252, 0.75) 40deg,
+    rgba(224, 242, 254, 0.95) 75deg,
+    rgba(56, 189, 248, 0.65) 115deg,
+    transparent 170deg,
+    transparent 200deg,
+    rgba(186, 230, 253, 0.65) 250deg,
+    rgba(255, 255, 255, 0.75) 285deg,
+    rgba(125, 211, 252, 0.45) 320deg,
+    transparent 355deg
+  );
+  --boss-aura-opacity: 0.36;
+  --boss-aura-hover-opacity: 0.6;
   --boss-border-width: 1.5px;
-  --boss-spin-duration: 6.5s;
+  --boss-spin-duration: 7.5s;
+}
+
+.sponsor-glow-gold {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(251, 191, 36, 0.8) 40deg,
+    rgba(254, 243, 199, 0.95) 75deg,
+    rgba(245, 158, 11, 0.65) 115deg,
+    transparent 170deg,
+    transparent 200deg,
+    rgba(251, 191, 36, 0.6) 250deg,
+    rgba(253, 230, 138, 0.75) 285deg,
+    rgba(245, 158, 11, 0.45) 320deg,
+    transparent 355deg
+  );
+  --boss-aura-opacity: 0.32;
+  --boss-aura-hover-opacity: 0.56;
+  --boss-border-width: 1.5px;
+  --boss-spin-duration: 8s;
+}
+
+.sponsor-glow-silver {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(203, 213, 225, 0.7) 45deg,
+    rgba(248, 250, 252, 0.9) 80deg,
+    rgba(148, 163, 184, 0.55) 115deg,
+    transparent 170deg,
+    transparent 205deg,
+    rgba(226, 232, 240, 0.55) 260deg,
+    rgba(203, 213, 225, 0.4) 300deg,
+    transparent 350deg
+  );
+  --boss-aura-opacity: 0.28;
+  --boss-aura-hover-opacity: 0.5;
+  --boss-border-width: 1.25px;
+  --boss-spin-duration: 9s;
+}
+
+.sponsor-glow-bronze {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(217, 119, 6, 0.75) 45deg,
+    rgba(253, 186, 116, 0.85) 80deg,
+    rgba(180, 83, 9, 0.6) 115deg,
+    transparent 170deg,
+    transparent 205deg,
+    rgba(217, 119, 6, 0.55) 260deg,
+    rgba(245, 158, 11, 0.4) 300deg,
+    transparent 350deg
+  );
+  --boss-aura-opacity: 0.24;
+  --boss-aura-hover-opacity: 0.45;
+  --boss-border-width: 1px;
+  --boss-spin-duration: 9.5s;
+}
+
+.sponsor-glow-contributor {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(201, 214, 234, 0.48) 45deg,
+    rgba(255, 255, 255, 0.6) 80deg,
+    rgba(125, 211, 252, 0.35) 115deg,
+    transparent 165deg,
+    transparent 210deg,
+    rgba(201, 214, 234, 0.3) 265deg,
+    rgba(125, 211, 252, 0.2) 300deg,
+    transparent 350deg
+  );
+  --boss-aura-opacity: 0.14;
+  --boss-aura-hover-opacity: 0.32;
+  --boss-border-width: 1px;
+  --boss-spin-duration: 11s;
 }
 
 .boss-glow-aura {
@@ -155,6 +253,11 @@ section[id] {
 .boss-glow-captain.boss-glow-aura {
   inset: -4px;
   filter: blur(18px);
+}
+
+.sponsor-glow-title.boss-glow-aura {
+  inset: -3px;
+  filter: blur(15px);
 }
 
 .group\/boss:hover .boss-glow-aura {
