@@ -26,7 +26,7 @@ const LEARNING_SLIDES = [
   },
   {
     src: GSL,
-    title: 'GROUND SCHOOL LESSONS',
+    title: 'GROUND SCHOOL LECTURES',
     description: 'At general meetings, we have ground school (GSLs), where subteams give lectures on technical topics such as aerodynamics, control theory, hardware, and CAD. Sessions also build professional skills, including resume writing and interview prep.',
     objectPosition: 'center center',
   },

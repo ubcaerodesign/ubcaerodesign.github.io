@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import clsx from 'clsx';
 import { Button } from './../components/Buttons';
 import { MarginWrapper, Section, Reveal, SectionDivider } from './../components/Sections';
 import TeamPhoto from './../assets/images/team/2026 Team Photo.jpg';
@@ -66,6 +67,7 @@ import memberJonathanChen from './../assets/members/jonathan_chen.webp';
 type Member = {
   name: string;
   role: string;
+  tags?: string[];
   photo?: string;
 };
 
@@ -131,7 +133,7 @@ const TEAM_ROSTER = {
           name: 'ADV Airfoils',
           members: [
             { name: 'Diana Urbanczyk', role: 'Lead', photo: memberDianaUrbanczyk },
-            { name: 'Myron Wiebe', role: 'Lead', photo: memberMyronWiebe },
+            { name: 'Myron Wiebe', role: 'Lead', tags: ['Pilot'], photo: memberMyronWiebe },
             { name: 'Stefan Dmitrovic', role: 'Member', photo: memberStefanDmitrovic },
             { name: 'Yuriel Dimayacyac', role: 'Member' },
             { name: 'Ethan Dart', role: 'Member', photo: memberEthanDart },
@@ -226,10 +228,24 @@ const TEAM_ROSTER = {
 const SHOW_PHOTOS = true;
 
 const MemberCard = ({ member, isDirector = false }: { member: Member; isDirector?: boolean }) => {
-  return (
-    <div className={`flex items-center gap-4 p-3 sm:p-4 rounded-xl transition-all duration-300 hover:bg-white/5 border border-transparent hover:border-white/10 ${isDirector ? 'bg-white/5 border-white/5' : ''}`}>
+  const isDirectorTier = isDirector || member.role === 'Director';
+  const isLeadTier = !isDirectorTier && member.role === 'Lead';
+  const isBoss = isDirectorTier || isLeadTier;
+  const tierClass = isDirectorTier ? 'boss-glow-director' : 'boss-glow-lead';
+
+  const cardBody = (
+    <div
+      className={clsx(
+        'relative flex items-center gap-4 p-3 sm:p-4 rounded-xl transition-all duration-300',
+        isBoss
+          ? `boss-glow-card ${tierClass} hover:bg-[#0d2238]/95`
+          : 'hover:bg-white/5 border border-transparent hover:border-white/10'
+      )}
+    >
       {SHOW_PHOTOS && (
-        <div className={`relative shrink-0 overflow-hidden rounded-full ${isDirector ? 'w-16 h-16 md:w-20 md:h-20' : 'w-12 h-12 md:w-14 md:h-14'} bg-white/5 border border-white/10 flex items-center justify-center text-white/50`}>
+        <div
+          className={`relative shrink-0 overflow-hidden rounded-full ${isDirector ? 'w-16 h-16 md:w-20 md:h-20' : 'w-12 h-12 md:w-14 md:h-14'} bg-white/5 border border-white/10 flex items-center justify-center text-white/50`}
+        >
           {member.photo ? (
             <img src={member.photo} alt={member.name} className="w-full h-full object-cover object-[center_30%]" />
           ) : (
@@ -239,8 +255,27 @@ const MemberCard = ({ member, isDirector = false }: { member: Member; isDirector
       )}
       <div className="min-w-0">
         <p className={`font-titillium font-semibold text-white break-words ${isDirector ? 'text-lg md:text-xl' : 'text-sm md:text-base'}`}>{member.name}</p>
-        <p className={`font-lato text-aero-yellow uppercase tracking-widest mt-1 ${isDirector ? 'text-xs md:text-sm' : 'text-[10px] md:text-xs'}`}>{member.role}</p>
+        <div className="inline-flex flex-wrap items-center gap-1.5 mt-1">
+          <p className={`font-lato text-aero-yellow uppercase tracking-widest ${isDirector ? 'text-xs md:text-sm' : 'text-[10px] md:text-xs'}`}>{member.role}</p>
+          {member.tags?.map((tag) => (
+            <span
+              key={tag}
+              className="font-titillium font-semibold text-[9px] md:text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full bg-aero-light-blue/15 text-aero-light-blue border border-aero-light-blue/35 leading-none"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
+    </div>
+  );
+
+  if (!isBoss) return cardBody;
+
+  return (
+    <div className="relative isolate rounded-xl group/boss">
+      <div aria-hidden="true" className={clsx('boss-glow-aura rounded-xl', tierClass)} />
+      {cardBody}
     </div>
   );
 };
@@ -370,22 +405,25 @@ export default function Team() {
           {/* Captain */}
           <Reveal delay={0.1}>
             <div className="flex justify-center mb-16 sm:mb-20">
-              <div className="glass-panel p-6 sm:p-8 md:p-12 rounded-3xl w-full max-w-2xl">
-                <div className="flex flex-col items-center text-center">
-                  <p className="font-titillium font-semibold text-white/40 tracking-[0.2em] uppercase text-sm mb-8 flex items-center gap-4">
-                    <span className="w-8 h-[1px] bg-white/20" /> Leadership <span className="w-8 h-[1px] bg-white/20" />
-                  </p>
-                  {SHOW_PHOTOS && (
-                    <div className="relative overflow-hidden rounded-full w-32 h-32 md:w-40 md:h-40 bg-white/5 border border-white/10 flex items-center justify-center mb-6">
-                      {TEAM_ROSTER.captain.photo ? (
-                        <img src={TEAM_ROSTER.captain.photo} alt={TEAM_ROSTER.captain.name} className="w-full h-full object-cover object-[center_30%]" />
-                      ) : (
-                        <img src={MemberPlaceholder} alt="Placeholder" className="w-1/2 h-1/2 opacity-50" />
-                      )}
-                    </div>
-                  )}
-                  <h3 className="font-titillium font-semibold text-3xl text-white mb-2">{TEAM_ROSTER.captain.name}</h3>
-                  <p className="font-lato text-aero-yellow uppercase tracking-widest">{TEAM_ROSTER.captain.role}</p>
+              <div className="relative isolate rounded-3xl w-full max-w-2xl group/boss">
+                <div aria-hidden="true" className="boss-glow-aura boss-glow-captain rounded-3xl" />
+                <div className="relative glass-panel boss-glow-card boss-glow-captain p-6 sm:p-8 md:p-12 rounded-3xl w-full">
+                  <div className="flex flex-col items-center text-center">
+                    <p className="font-titillium font-semibold text-white/40 tracking-[0.2em] uppercase text-sm mb-8 flex items-center gap-4">
+                      <span className="w-8 h-[1px] bg-white/20" /> Leadership <span className="w-8 h-[1px] bg-white/20" />
+                    </p>
+                    {SHOW_PHOTOS && (
+                      <div className="relative overflow-hidden rounded-full w-32 h-32 md:w-40 md:h-40 bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+                        {TEAM_ROSTER.captain.photo ? (
+                          <img src={TEAM_ROSTER.captain.photo} alt={TEAM_ROSTER.captain.name} className="w-full h-full object-cover object-[center_30%]" />
+                        ) : (
+                          <img src={MemberPlaceholder} alt="Placeholder" className="w-1/2 h-1/2 opacity-50" />
+                        )}
+                      </div>
+                    )}
+                    <h3 className="font-titillium font-semibold text-3xl text-white mb-2">{TEAM_ROSTER.captain.name}</h3>
+                    <p className="font-lato text-aero-yellow uppercase tracking-widest">{TEAM_ROSTER.captain.role}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -412,19 +450,31 @@ export default function Team() {
 
                   {/* Subteams */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12">
-                    {division.subteams.map((subteam) => (
-                      <div key={subteam.name} className="glass-panel p-5 sm:p-8 rounded-2xl">
-                        <h4 className="font-titillium font-semibold text-xl text-white mb-6 flex items-center gap-3">
-                          <span className="w-2 h-2 rounded-full bg-aero-light-blue" />
-                          {subteam.name}
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                          {subteam.members.map((member) => (
-                            <MemberCard key={member.name} member={member} />
-                          ))}
+                    {division.subteams.map((subteam, subIdx) => {
+                      const isCenteredOddCard =
+                        division.subteams.length % 2 === 1 &&
+                        subIdx === division.subteams.length - 1;
+
+                      return (
+                        <div
+                          key={subteam.name}
+                          className={clsx(
+                            'glass-panel p-5 sm:p-8 rounded-2xl',
+                            isCenteredOddCard && 'lg:col-span-2 lg:w-[calc(50%-1.5rem)] lg:mx-auto'
+                          )}
+                        >
+                          <h4 className="font-titillium font-semibold text-xl text-white mb-6 flex items-center gap-3">
+                            <span className="w-2 h-2 rounded-full bg-aero-light-blue" />
+                            {subteam.name}
+                          </h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            {subteam.members.map((member) => (
+                              <MemberCard key={member.name} member={member} />
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </Reveal>

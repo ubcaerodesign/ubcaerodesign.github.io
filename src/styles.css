@@ -65,6 +65,129 @@ section[id] {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* ─── Leadership Rotating Radiant Glow ─── */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes glow-rotate {
+  from {
+    --glow-angle: 0deg;
+  }
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.boss-glow-lead {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(201, 214, 234, 0.55) 45deg,
+    rgba(255, 255, 255, 0.8) 75deg,
+    rgba(125, 211, 252, 0.45) 110deg,
+    transparent 165deg,
+    transparent 210deg,
+    rgba(201, 214, 234, 0.35) 265deg,
+    rgba(125, 211, 252, 0.25) 300deg,
+    transparent 350deg
+  );
+  --boss-aura-opacity: 0.25;
+  --boss-aura-hover-opacity: 0.45;
+  --boss-border-width: 1px;
+  --boss-spin-duration: 9s;
+}
+
+.boss-glow-director {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(186, 230, 253, 0.7) 40deg,
+    rgba(255, 255, 255, 0.95) 75deg,
+    rgba(125, 211, 252, 0.65) 115deg,
+    transparent 170deg,
+    transparent 195deg,
+    rgba(201, 214, 234, 0.55) 245deg,
+    rgba(255, 255, 255, 0.75) 280deg,
+    rgba(125, 211, 252, 0.45) 315deg,
+    transparent 355deg
+  );
+  --boss-aura-opacity: 0.38;
+  --boss-aura-hover-opacity: 0.6;
+  --boss-border-width: 1.5px;
+  --boss-spin-duration: 7.5s;
+}
+
+.boss-glow-captain {
+  --boss-glow-gradient: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    rgba(251, 191, 36, 0.75) 40deg,
+    rgba(255, 255, 255, 0.95) 80deg,
+    rgba(201, 214, 234, 0.65) 120deg,
+    transparent 175deg,
+    transparent 195deg,
+    rgba(251, 191, 36, 0.6) 245deg,
+    rgba(255, 255, 255, 0.85) 280deg,
+    rgba(251, 191, 36, 0.45) 315deg,
+    transparent 355deg
+  );
+  --boss-aura-opacity: 0.42;
+  --boss-aura-hover-opacity: 0.65;
+  --boss-border-width: 1.5px;
+  --boss-spin-duration: 6.5s;
+}
+
+.boss-glow-aura {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: var(--boss-glow-gradient);
+  filter: blur(12px);
+  opacity: var(--boss-aura-opacity);
+  animation: glow-rotate var(--boss-spin-duration) linear infinite;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.boss-glow-captain.boss-glow-aura {
+  inset: -4px;
+  filter: blur(18px);
+}
+
+.group\/boss:hover .boss-glow-aura {
+  opacity: var(--boss-aura-hover-opacity);
+}
+
+.boss-glow-card {
+  background: rgba(8, 22, 37, 0.88);
+  border: 0;
+}
+
+.boss-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--boss-border-width, 1px);
+  background: var(--boss-glow-gradient);
+  animation: glow-rotate var(--boss-spin-duration) linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boss-glow-aura,
+  .boss-glow-card::before {
+    animation: none;
+  }
+}
+
 /* ─── Text Effects ─── */
 .text-gradient {
   background: linear-gradient(135deg, #ffffff 0%, #c9d6ea 100%);
