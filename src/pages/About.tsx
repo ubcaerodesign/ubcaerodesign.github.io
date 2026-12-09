@@ -9,7 +9,7 @@ import IndustryTour from './../assets/images/projects/industry tour.jpg';
 import WindTunnel from './../assets/images/projects/windtunnel.jpg';
 import GSL from './../assets/images/projects/gsl.JPG';
 import DesignReview from './../assets/images/projects/design-review.JPG';
-import FlightLicensing from './../assets/images/projects/flight-licensing.png';
+import FlightLicensing from './../assets/images/projects/flight-licensing.JPG';
 
 const LEARNING_SLIDES = [
   {

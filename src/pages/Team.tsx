@@ -346,7 +346,7 @@ export default function Team() {
               <img
                 src={TeamBreakdown}
                 alt="Team Breakdown"
-                className="w-full max-w-[900px] invert opacity-85"
+                className="w-full max-w-[900px] opacity-85"
               />
             </div>
           </Reveal>
