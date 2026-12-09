@@ -237,7 +237,7 @@ export default function Sponsor() {
                       </li>
                       <li className="flex items-start gap-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-aero-light-blue mt-2 shrink-0" />
-                        <span>Direct recruitment access to UBC engineering and software students</span>
+                        <span>Direct recruitment access to UBC students from a wide range of disciplines</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-aero-yellow mt-2 shrink-0" />
