@@ -7,18 +7,39 @@ import TeamPhoto2026 from './../assets/images/team/2026 Team Photo.jpg';
 import HeroAboutUs from './../assets/images/backgrounds/abouthero.JPG';
 import IndustryTour from './../assets/images/projects/industry tour.jpg';
 import WindTunnel from './../assets/images/projects/windtunnel.jpg';
+import GSL from './../assets/images/projects/gsl.JPG';
+import DesignReview from './../assets/images/projects/design-review.JPG';
+import FlightLicensing from './../assets/images/projects/flight-licensing.png';
 
 const LEARNING_SLIDES = [
   {
     src: IndustryTour,
     title: 'INDUSTRY TOURS',
-    description: 'Through sponsors, member internships and co-ops, and other connections, we have been invited to tour facilities of leaders in engineering.',
+    description: 'Our sponsors, member internships/co-ops, and other connections have earned us invitations to tour the facilities of engineering industry leaders.',
     objectPosition: 'center top',
   },
   {
     src: WindTunnel,
     title: 'WIND TUNNEL TESTING',
-    description: 'Wind tunnel testing places airfoil models in controlled airflow to simulate real flight conditions — a crucial step in assessing aerodynamic behavior and refining designs before actual flights.',
+    description: 'By placing airfoil models in controlled airflow, we can simulate real flight conditions. This crucial step helps us assess aerodynamic behaviour and refine our designs before they take to the sky.',
+    objectPosition: 'center center',
+  },
+  {
+    src: GSL,
+    title: 'GROUND SCHOOL LESSONS',
+    description: 'At general meetings, we have ground school (GSLs), where subteams give lessons on technical topics such as aerodynamics, control theory, hardware, and CAD. Sessions also build professional skills, including resume writing and interview prep.',
+    objectPosition: 'center center',
+  },
+  {
+    src: DesignReview,
+    title: 'DESIGN REVIEWS',
+    description: 'Each subteam presents its recent projects to the broader team. Presenters gain valuable technical feedback from fellow members while learning to communicate engineering work clearly.',
+    objectPosition: 'center center',
+  },
+  {
+    src: FlightLicensing,
+    title: 'FLIGHT LICENSING',
+    description: 'To legally pilot aircraft during flight testing, members can earn a Transport Canada Basic or Advanced RPAS Pilot Certificate. Training covers topics like air law and airspace, with a flight review also required for Advanced certification. Sponsorships generally help support this process.',
     objectPosition: 'center center',
   },
 ];
@@ -241,7 +262,7 @@ export default function About() {
               <span className="w-8 h-[1px] bg-aero-yellow" /> Beyond Competition
             </p>
             <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white leading-tight mb-4">
-              LEARNING ENDEAVORS
+              LEARNING ENDEAVOURS
             </h2>
             <p className="font-lato text-white/55 text-lg leading-relaxed max-w-2xl">
               There are many opportunities for members to gain experience — whether through their subteam, facility access, industry tours, networking events, or personal projects.
