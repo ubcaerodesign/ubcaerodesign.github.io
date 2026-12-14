@@ -254,7 +254,7 @@ export default function About() {
 
       <SectionDivider />
 
-      {/* ═══════════════ LEARNING ENDEAVORS ═══════════════ */}
+      {/* ═══════════════ LEARNING ENDEAVOURS ═══════════════ */}
       <Section id="learning-endeavors">
         <MarginWrapper>
           <Reveal className="mb-10">
@@ -282,7 +282,7 @@ export default function About() {
           <Link to="/team" className="block relative w-full h-[50vh] sm:h-[65vh] group overflow-hidden cursor-pointer">
             <img
               src={TeamPhoto2026}
-              alt="2025 Team Photo"
+              alt="2026/27 Team Photo"
               className="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#06121f] via-transparent to-[#06121f]/40" />

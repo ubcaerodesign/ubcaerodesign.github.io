@@ -57,7 +57,7 @@ export default function Footer() {
               <img src={WhiteLogo} alt="UBC AeroDesign" className="w-[180px] mb-6 opacity-90 hover:opacity-100 transition-opacity" />
             </Link>
             <p className="font-lato text-sm text-white/50 leading-relaxed max-w-sm mb-8">
-              Engineering the future of flight. UBC AeroDesign builds remotely-piloted and autonomous aircrafts.
+              Engineering the future of flight. UBC AeroDesign builds remotely-piloted and autonomous aircraft.
             </p>
             
             <div className="flex gap-4">
@@ -80,7 +80,7 @@ export default function Footer() {
           <FooterColumn title="About & Team">
             <FooterLink destination="/about" value="About Us" />
             <FooterLink destination="/about#history" value="History" />
-            <FooterLink destination="/about#learning-endeavors" value="Learning Endeavors" />
+            <FooterLink destination="/about#learning-endeavors" value="Learning Endeavours" />
             <FooterLink destination="/team" value="Our Team" />
             <FooterLink destination="/team#structure" value="Team Structure" />
           </FooterColumn>

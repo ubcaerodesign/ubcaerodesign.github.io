@@ -79,20 +79,22 @@ export default function NavBar() {
             <NavLink destination="/recruitment" value="Recruitment" />
             <NavLink destination="/sponsor" value="Sponsor" />
             
-            <Link
-              to="https://donate.give.ubc.ca/page/80953/donate/1?transaction.dirgift=UBC+AeroDesign%20O112"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-4 font-titillium font-semibold text-xs tracking-widest text-white border border-white/30 px-6 py-2.5 hover:bg-white/10 transition-all duration-300"
-            >
-              SUPPORT US
-            </Link>
-            <Link
-              to="/contact"
-              className="ml-4 font-titillium font-semibold text-xs tracking-widest text-aero-navy bg-aero-yellow px-6 py-2.5 hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-300"
-            >
-              CONTACT US
-            </Link>
+            <div className="ml-4 flex items-center gap-4">
+              <Link
+                to="https://donate.give.ubc.ca/page/80953/donate/1?transaction.dirgift=UBC+AeroDesign%20O112"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-titillium font-semibold text-xs tracking-widest text-white border border-white/30 px-6 py-2.5 hover:bg-white/10 transition-all duration-300 whitespace-nowrap"
+              >
+                SUPPORT US
+              </Link>
+              <Link
+                to="/contact"
+                className="font-titillium font-semibold text-xs tracking-widest text-aero-navy bg-aero-yellow px-6 py-2.5 hover:bg-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-300 whitespace-nowrap"
+              >
+                CONTACT US
+              </Link>
+            </div>
           </div>
 
           <button

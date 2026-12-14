@@ -181,7 +181,7 @@ export default function Projects() {
           <Reveal>
             <div className="max-w-3xl mb-8">
               <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-3">Competition Classes</p>
-              <h2 className="font-titillium font-semibold text-3xl md:text-4xl text-white mb-4">SAE AERODESIGN COMPETITION</h2>
+              <h2 className="font-titillium font-semibold text-3xl md:text-4xl text-white mb-4">SAE AERO DESIGN COMPETITION</h2>
               <p className="font-lato text-white/55 leading-relaxed">
                 The three classes — Micro, Regular, and Advanced — are not ordered by difficulty or seniority. Their only differences are the competition missions and rules.
               </p>
@@ -202,7 +202,7 @@ export default function Projects() {
                   <img
                     src={MicroClass}
                     alt="Micro Class"
-                    className="w-full h-full object-center group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
               </div>
@@ -220,12 +220,12 @@ export default function Projects() {
                     Note: The team no longer participates in Regular Class, competing only in Advanced and Micro Class.
                   </p>
                 </div>
-                <div className="mt-auto w-full aspect-[4/3] overflow-hidden relative bg-[#040d17] border-t border-white/10 flex flex-col items-center justify-center p-6 text-center select-none">
-                    <img
-                      src={RegularClass}
-                      alt="Regular Class"
-                      className="w-full h-full object-cover object-center scale-125 group-hover:scale-140 transition-transform duration-500"
-                    />
+                <div className="mt-auto w-full aspect-[4/3] overflow-hidden">
+                  <img
+                    src={RegularClass}
+                    alt="Regular Class"
+                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                  />
                 </div>
               </div>
             </Reveal>

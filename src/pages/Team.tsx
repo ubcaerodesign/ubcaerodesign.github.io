@@ -329,51 +329,51 @@ export default function Team() {
       <Section id="structure">
         <MarginWrapper>
           <Reveal className="mb-12 sm:mb-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div>
-                <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center gap-4">
-                  <span className="w-8 h-[1px] bg-aero-yellow" /> Organization
-                </p>
-                <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white leading-tight">
-                  TEAM STRUCTURE
-                </h2>
-              </div>
-              <p className="font-lato text-white/40 text-sm max-w-xs leading-relaxed">
-                Our team is organized into four divisions spanning technical and administrative functions.
-              </p>
-            </div>
+            <p className="font-titillium font-semibold text-aero-yellow tracking-[0.2em] uppercase text-sm mb-4 flex items-center gap-4">
+              <span className="w-8 h-[1px] bg-aero-yellow" /> Organization
+            </p>
+            <h2 className="font-titillium font-semibold text-4xl md:text-5xl text-white leading-tight mb-4">
+              TEAM STRUCTURE
+            </h2>
+            <p className="font-lato text-white/55 text-lg leading-relaxed max-w-2xl">
+              Our team is organized into four divisions spanning technical and administrative functions.
+            </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden mb-12 sm:mb-16">
-              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300">
+              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 flex flex-col">
                 <div className="font-titillium font-semibold text-6xl sm:text-7xl text-white/10 mb-4 group-hover:text-white/20 transition-colors">4</div>
                 <h3 className="font-titillium font-semibold text-2xl text-white mb-2">Divisions</h3>
                 <p className="font-lato text-sm text-white/45 leading-relaxed">Admin, Micro Mechanical (MCR), Advanced Mechanical (ADV), and Avionics (AVI) — each tackling distinct mission profiles or responsibilities.</p>
               </div>
 
-              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 md:border-l border-white/5">
+              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 md:border-l border-white/5 flex flex-col">
                 <div className="font-titillium font-semibold text-6xl sm:text-7xl text-aero-light-blue/20 mb-4 group-hover:text-aero-light-blue/40 transition-colors">7</div>
                 <h3 className="font-titillium font-semibold text-2xl text-white mb-2">Technical Subteams</h3>
-                <p className="font-lato text-sm text-white/45 leading-relaxed mb-6">MCR Airfoils, MCR Fuselage, ADV Airfoils, ADV Fuselage, AVI Firmware, AVI Software, and AVI Hardware.</p>
-                <Button
-                  destination="https://docs.google.com/document/d/1ahthGpZLPvIFjUyVyWzKAlZ3vAwBbXZmII8U_2bRQhY/edit?tab=t.0"
-                  target="_blank"
-                  value="View Roles"
-                  variant="outline"
-                />
+                <p className="font-lato text-sm text-white/45 leading-relaxed mb-6">MCR Airfoils, MCR Fuselage, ADV Airfoils, ADV Fuselage, AVI Flight Software, AVI Ground Software, and AVI Hardware.</p>
+                <div className="mt-auto">
+                  <Button
+                    destination="https://docs.google.com/document/d/1ahthGpZLPvIFjUyVyWzKAlZ3vAwBbXZmII8U_2bRQhY/edit?tab=t.0"
+                    target="_blank"
+                    value="View Roles"
+                    variant="outline"
+                  />
+                </div>
               </div>
 
-              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 md:border-l border-white/5">
+              <div className="bg-[#06121f] p-6 sm:p-10 group hover:bg-aero-dark-blue transition-colors duration-300 md:border-l border-white/5 flex flex-col">
                 <div className="font-titillium font-semibold text-6xl sm:text-7xl text-aero-yellow/20 mb-4 group-hover:text-aero-yellow/40 transition-colors">7</div>
                 <h3 className="font-titillium font-semibold text-2xl text-white mb-2">Admin Subteams</h3>
                 <p className="font-lato text-sm text-white/45 leading-relaxed mb-6">Finance, Flight Operations, Marketing, PR & Events, Safety, Sponsorship, and Workspace.</p>
-                <Button
-                  destination="https://docs.google.com/document/d/11nuN9A19SKlHK72HhKCBtdl82eV85YTqr5dZ9A6U-kU/edit?tab=t.0"
-                  target="_blank"
-                  value="View Roles"
-                  variant="outline"
-                />
+                <div className="mt-auto">
+                  <Button
+                    destination="https://docs.google.com/document/d/11nuN9A19SKlHK72HhKCBtdl82eV85YTqr5dZ9A6U-kU/edit?tab=t.0"
+                    target="_blank"
+                    value="View Roles"
+                    variant="outline"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>
@@ -444,9 +444,7 @@ export default function Team() {
                       </h3>
                     </div>
                     {division.director && (
-                      <div className="md:text-right">
-                        <MemberCard member={division.director} isDirector={true} />
-                      </div>
+                      <MemberCard member={division.director} isDirector={true} />
                     )}
                   </div>
 
